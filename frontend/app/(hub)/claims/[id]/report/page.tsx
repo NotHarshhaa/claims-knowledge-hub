@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ClaimLink } from "@/components/claim-link";
+import { LogoMark } from "@/components/logo";
 import { PageTitle } from "@/components/page-title";
 import { PrintButton } from "@/components/print-button";
 import { getAnalysis, getClaim } from "@/lib/api";
@@ -32,6 +33,11 @@ export default async function ReportPage({
   if (!analysis || analysis.claim_id !== claim.claim_id) notFound();
   return (
     <>
+      {/* The site header is not printed, so paper gets its own. */}
+      <p className="mb-6 hidden items-center gap-2 font-medium tracking-[0.05em] uppercase print:flex">
+        <LogoMark />
+        Claims Knowledge Hub
+      </p>
       <PageTitle
         title="Analysis report"
         above={<ClaimLink claim={claim} />}

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { LogoMark } from "@/components/logo";
 import { NavLinks } from "@/components/nav-links";
 import { ApiError, getProfile } from "@/lib/api";
 import { label } from "@/lib/format";
@@ -11,7 +12,11 @@ export async function SiteHeader() {
     throw error;
   });
   const home = (
-    <Link href="/" className="flex h-10 items-center font-medium tracking-[0.05em] uppercase">
+    <Link
+      href="/"
+      className="flex h-10 items-center gap-2 text-[0.8125rem] font-medium tracking-[0.05em] uppercase sm:gap-2.5 sm:text-sm"
+    >
+      <LogoMark className="size-6 sm:size-7" />
       Claims Knowledge Hub
     </Link>
   );
@@ -59,7 +64,7 @@ export async function SiteHeader() {
 export function HeaderField({ children }: { children?: React.ReactNode }) {
   return (
     <header className="green-field px-4 py-3 sm:px-6 sm:py-4 print:hidden">
-      <div className="mx-auto flex min-h-13 max-w-308 flex-wrap items-center gap-x-8 border border-charcoal bg-background px-4 sm:py-1.5">
+      <div className="mx-auto flex min-h-13 max-w-308 flex-wrap items-center gap-x-3 border border-charcoal bg-background px-4 sm:gap-x-8 sm:py-1.5">
         {children}
       </div>
     </header>

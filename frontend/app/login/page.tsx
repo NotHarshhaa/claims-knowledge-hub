@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { LogoMark } from "@/components/logo";
 import { SignInForm } from "@/components/sign-in-form";
 
 export const metadata: Metadata = { title: "Sign in" };
@@ -9,8 +10,8 @@ export default function LoginPage() {
       <main className="relative w-full max-w-md border border-charcoal bg-background px-8 py-12 sm:px-14 sm:py-16">
         <Rings className="-left-5 sm:-left-7" />
         <Rings className="-right-5 rotate-180 sm:-right-7" />
-        <p className="axis-label bracketed">Sign in</p>
-        <h1 className="mt-3 text-3xl font-semibold">Claims Knowledge Hub</h1>
+        <LogoMark className="-ml-0.5 size-14" />
+        <h1 className="mt-5 text-3xl font-semibold">Claims Knowledge Hub</h1>
         <p className="mt-3 mb-8 text-base text-muted-foreground">
           Sign in to compare new claims with resolved ones.
         </p>
