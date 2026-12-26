@@ -1,3 +1,5 @@
+<img src="docs/images/banner.png" alt="Claims Knowledge Hub: compare a new claim with resolved ones, and check every source" />
+
 # 🚀 Claims Knowledge Hub
 
 **Find resolved insurance claims that resemble a new one, see what differs, and check the sources behind each comparison.**
@@ -28,6 +30,111 @@ Claims Knowledge Hub helps claims adjusters learn from past cases while they inv
 - **Insights:** shows workload, analysis results, review decisions, speed and AI cost.
 - **Access control:** limits claims by role and region, masks personal data, and keeps an audit log you can search and download.
 - **Administration:** manage accounts and import claims from a JSON file in the dashboard.
+
+## 📸 Screenshots
+
+All claims, people and places shown are fictional.
+
+### Analyze a claim
+
+The result, how alike each past claim is, and what to do next:
+
+![Analysis of an intersection collision with a chart of similar past claims, suggested next steps and a timeline](docs/images/screenshots/analysis.png)
+
+Conflicting evidence, and the claim side by side with past ones. Differences that matter stand out:
+
+![Conflicting dates of loss above a side-by-side table that marks a near match with different coverage](docs/images/screenshots/comparison.png)
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="docs/images/screenshots/source.png" alt="Panel showing the witness statement behind a comparison" />
+      <br /><b>Check a source.</b> Every reference opens the note, document or evidence behind it.
+    </td>
+    <td width="50%" valign="top">
+      <img src="docs/images/screenshots/report.png" alt="Analysis report with the claim, the result and the conflicting evidence" />
+      <br /><b>Share a report.</b> Print an analysis or save it as a PDF.
+    </td>
+  </tr>
+</table>
+
+### Manage claims
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="docs/images/screenshots/open-claims.png" alt="List of open claims with their progress" />
+      <br /><b>Open claims.</b> Search, filter, and see which ones need a review.
+    </td>
+    <td width="50%" valign="top">
+      <img src="docs/images/screenshots/resolved-claims.png" alt="List of resolved claims with their outcomes" />
+      <br /><b>Resolved claims.</b> The past claims that new ones are compared with.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="docs/images/screenshots/new-claim.png" alt="Empty form for a new claim" />
+      <br /><b>New claim.</b> Describe what happened, the policy and the damage.
+    </td>
+    <td width="50%" valign="top">
+      <img src="docs/images/screenshots/edit-claim.png" alt="Form with the details of an existing claim" />
+      <br /><b>Edit a claim.</b> If someone else changed it first, nothing is overwritten.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="docs/images/screenshots/record-outcome.png" alt="Form for the outcome, liability and settlement of a claim" />
+      <br /><b>Record the outcome.</b> Save how a claim ended and what helped, for later claims.
+    </td>
+    <td width="50%" valign="top">
+      <img src="docs/images/screenshots/resolved-claim.png" alt="Resolved claim that was denied because of an exclusion" />
+      <br /><b>A resolved claim.</b> What was decided and why, with a timeline.
+    </td>
+  </tr>
+</table>
+
+### Oversight and administration
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="docs/images/screenshots/insights.png" alt="Insights page with open claims and analyses per day" />
+      <br /><b>Insights.</b> Workload, results, review decisions, speed and cost.
+    </td>
+    <td width="50%" valign="top">
+      <img src="docs/images/screenshots/audit-log.png" alt="Audit log with a refused request" />
+      <br /><b>Audit log.</b> Who opened or changed what, and what was refused.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="docs/images/screenshots/accounts.png" alt="List of accounts with roles and regions" />
+      <br /><b>Accounts.</b> Roles, regions and access for each person.
+    </td>
+    <td width="50%" valign="top">
+      <img src="docs/images/screenshots/import.png" alt="Form for importing claims from a file" />
+      <br /><b>Import claims.</b> Check a JSON file first, then import it.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="docs/images/screenshots/account.png" alt="Account page with a form to change the password" />
+      <br /><b>Your account.</b> Change your password or sign out everywhere.
+    </td>
+    <td width="50%" valign="top">
+      <img src="docs/images/screenshots/sign-in.png" alt="Sign-in page" />
+      <br /><b>Sign in.</b> New people start with a temporary password.
+    </td>
+  </tr>
+</table>
+
+### On a phone
+
+<p>
+  <img width="280" src="docs/images/screenshots/phone-claims.png" alt="Open claims on a phone" />
+  &nbsp;&nbsp;
+  <img width="280" src="docs/images/screenshots/phone-analysis.png" alt="Claim analysis on a phone" />
+</p>
 
 ## 🧠 How It Works
 
