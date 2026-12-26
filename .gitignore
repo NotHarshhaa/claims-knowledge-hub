@@ -1,0 +1,24 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.db
+
+# Your own claims and uploaded evidence
+/data/claims/*
+/data/evidence/*
+!/data/claims/README.md
+!/data/evidence/README.md
+
+# Editors and systems
+.idea/
+.vscode/
+.DS_Store

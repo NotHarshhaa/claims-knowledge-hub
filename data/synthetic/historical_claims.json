@@ -1,0 +1,565 @@
+{
+  "notice": "FICTIONAL DATA. Every person, policy, place, company and event in this file is invented for development and testing. Nothing here describes a real customer, insurer or claim.",
+  "claims": [
+    {
+      "claim_id": "HC-101",
+      "title": "Intersection collision with left-turning vehicle",
+      "line_of_business": "auto",
+      "region": "west",
+      "sensitivity": "standard",
+      "claimant_name": "Marisol Tennant (fictional)",
+      "policy_number": "PA-0000101",
+      "asset": "2022 Calder Meridian sedan",
+      "location": "Harbor Ave and 3rd St, Larkfield",
+      "incident_date": "2024-10-09",
+      "reported_date": "2024-10-10",
+      "description": "The insured was driving straight through a signal-controlled intersection in light rain when an oncoming vehicle turned left across their path. The insured braked but struck the turning vehicle. Both drivers said they had a green light.",
+      "damage_description": "Front bumper, hood, radiator support and left headlamp damaged. Vehicle was towed. No airbag deployment.",
+      "attributes": {
+        "loss_type": "vehicle_collision",
+        "damage_category": "front_end_damage",
+        "incident_context": "intersection_collision",
+        "severity": "moderate",
+        "coverage_context": "active_policy",
+        "liability_context": "third_party_at_fault",
+        "vehicle_use": "personal",
+        "policy_exclusions": ["racing"],
+        "evidence_available": ["vehicle_photographs", "incident_report", "witness_statement", "traffic_camera_footage", "repair_estimate", "policy_document"]
+      },
+      "resolution": {
+        "outcome": "paid_with_subrogation",
+        "summary": "Collision coverage applied. The other driver was found responsible for failing to yield on a left turn and costs were recovered from their insurer.",
+        "liability_finding": "Third party 100% at fault",
+        "applied_exclusion": null,
+        "settlement_amount": 8420,
+        "resolved_date": "2024-11-22"
+      },
+      "investigation_steps": [
+        {
+          "code": "obtain_traffic_camera_footage",
+          "finding": "Footage showed the insured entering on green while the other vehicle turned without yielding, which settled the disputed signal.",
+          "source_ref": "IN-101"
+        },
+        {
+          "code": "interview_independent_witness",
+          "finding": "A pedestrian confirmed the turning vehicle did not stop before crossing.",
+          "source_ref": "EV-101-2"
+        }
+      ],
+      "sources": [
+        {
+          "ref": "IN-101",
+          "source_type": "investigation_note",
+          "title": "Investigation note: signal dispute",
+          "dated": "2024-10-24",
+          "content": "Date of loss: 2024-10-09. Both drivers claimed a green light. City traffic camera footage was requested within seven days of the loss, before the footage was overwritten. It shows the insured entering the intersection on green and the oncoming vehicle turning left without yielding. The liability dispute was closed on the strength of the footage.",
+          "facts": {"incident_date": "2024-10-09", "signal_for_insured": "green", "point_of_impact": "front"}
+        },
+        {
+          "ref": "DOC-101",
+          "source_type": "policy_document",
+          "title": "Personal auto policy schedule",
+          "dated": "2024-03-01",
+          "content": "Personal auto policy in force 2024-03-01 to 2025-03-01. Collision cover included with a 500 deductible. Exclusion: loss while the vehicle is used in racing or speed contests.",
+          "facts": {"policy_status": "active"}
+        },
+        {
+          "ref": "EV-101-1",
+          "source_type": "evidence",
+          "evidence_type": "vehicle_photographs",
+          "title": "Photographs of vehicle damage",
+          "dated": "2024-10-10",
+          "content": "Fourteen photographs. They show a crushed front bumper, a buckled hood, a displaced radiator support and a broken left headlamp. No damage to the doors or rear.",
+          "facts": {"point_of_impact": "front"}
+        },
+        {
+          "ref": "EV-101-2",
+          "source_type": "evidence",
+          "evidence_type": "witness_statement",
+          "title": "Statement from a pedestrian witness",
+          "dated": "2024-10-15",
+          "content": "The witness was waiting to cross Harbor Ave. They saw the oncoming car turn left without slowing. They said the insured's direction had a green light.",
+          "facts": {"signal_for_insured": "green"}
+        }
+      ]
+    },
+    {
+      "claim_id": "HC-102",
+      "title": "Intersection collision during a delivery shift",
+      "line_of_business": "auto",
+      "region": "west",
+      "sensitivity": "standard",
+      "claimant_name": "Idris Falk (fictional)",
+      "policy_number": "PA-0000102",
+      "asset": "2021 Calder Meridian sedan",
+      "location": "Quarry Rd and 9th St, Larkfield",
+      "incident_date": "2025-02-14",
+      "reported_date": "2025-02-14",
+      "description": "The insured was travelling straight through a signal-controlled intersection on a wet evening when an oncoming vehicle turned left in front of them. The front of the insured vehicle struck the side of the turning vehicle.",
+      "damage_description": "Front bumper, hood, radiator and both headlamps damaged. Vehicle was towed from the scene.",
+      "attributes": {
+        "loss_type": "vehicle_collision",
+        "damage_category": "front_end_damage",
+        "incident_context": "intersection_collision",
+        "severity": "moderate",
+        "coverage_context": "coverage_in_question",
+        "liability_context": "third_party_at_fault",
+        "vehicle_use": "commercial_delivery",
+        "policy_exclusions": ["racing", "commercial_delivery_use"],
+        "evidence_available": ["vehicle_photographs", "incident_report", "telematics_data", "policy_document"]
+      },
+      "resolution": {
+        "outcome": "denied",
+        "summary": "Collision coverage was declined because the vehicle was carrying out paid deliveries at the time of loss, which the policy excluded.",
+        "liability_finding": "Third party at fault, but first-party cover excluded",
+        "applied_exclusion": "commercial_delivery_use",
+        "settlement_amount": 0,
+        "resolved_date": "2025-04-03"
+      },
+      "investigation_steps": [
+        {
+          "code": "verify_vehicle_use",
+          "finding": "Delivery app records placed the insured on an active paid delivery at the time of the collision. This was not mentioned in the first report.",
+          "source_ref": "IN-102"
+        },
+        {
+          "code": "review_policy_exclusions",
+          "finding": "The policy carried a delivery-use exclusion that decided the coverage question.",
+          "source_ref": "DOC-102"
+        }
+      ],
+      "sources": [
+        {
+          "ref": "IN-102",
+          "source_type": "investigation_note",
+          "title": "Investigation note: vehicle use at time of loss",
+          "dated": "2025-03-05",
+          "content": "Date of loss: 2025-02-14. The first report described a personal trip. Repair shop photographs showed an insulated delivery bag on the rear seat. Delivery app records, supplied with the insured's consent, confirm an active paid delivery at the time of the collision.",
+          "facts": {"incident_date": "2025-02-14", "vehicle_use": "commercial_delivery", "point_of_impact": "front"}
+        },
+        {
+          "ref": "DOC-102",
+          "source_type": "policy_document",
+          "title": "Personal auto policy schedule with delivery exclusion",
+          "dated": "2024-08-01",
+          "content": "Personal auto policy in force 2024-08-01 to 2025-08-01. Collision cover included. Exclusions: racing or speed contests; loss while the vehicle is used to carry goods or food for payment.",
+          "facts": {"policy_status": "active"}
+        },
+        {
+          "ref": "EV-102-1",
+          "source_type": "evidence",
+          "evidence_type": "vehicle_photographs",
+          "title": "Repair shop photographs",
+          "dated": "2025-02-17",
+          "content": "Photographs of front-end damage: bumper, hood, radiator and both headlamps. One interior photograph shows an insulated delivery bag on the rear seat.",
+          "facts": {"point_of_impact": "front"}
+        }
+      ]
+    },
+    {
+      "claim_id": "HC-103",
+      "title": "Rear-end collision in stationary highway traffic",
+      "line_of_business": "auto",
+      "region": "central",
+      "sensitivity": "standard",
+      "claimant_name": "Oluchi Brandt (fictional)",
+      "policy_number": "PA-0000103",
+      "asset": "2020 Norwick Atlas SUV",
+      "location": "Route 18 northbound, near Pell Junction",
+      "incident_date": "2025-05-20",
+      "reported_date": "2025-05-21",
+      "description": "The insured was stopped in queued highway traffic when a following van failed to stop and hit the rear of the insured vehicle.",
+      "damage_description": "Rear bumper, tailgate and tail lamps damaged. Rear floor panel bent.",
+      "attributes": {
+        "loss_type": "vehicle_collision",
+        "damage_category": "rear_end_damage",
+        "incident_context": "rear_end_collision",
+        "severity": "moderate",
+        "coverage_context": "active_policy",
+        "liability_context": "third_party_at_fault",
+        "vehicle_use": "personal",
+        "policy_exclusions": ["racing"],
+        "evidence_available": ["vehicle_photographs", "incident_report", "dashcam_footage", "repair_estimate", "policy_document"]
+      },
+      "resolution": {
+        "outcome": "paid_with_subrogation",
+        "summary": "Repairs were paid under collision cover and recovered in full from the van operator's insurer.",
+        "liability_finding": "Third party 100% at fault",
+        "applied_exclusion": null,
+        "settlement_amount": 6150,
+        "resolved_date": "2025-06-30"
+      },
+      "investigation_steps": [
+        {
+          "code": "obtain_dashcam_footage",
+          "finding": "The insured's rear dashcam showed the van closing without braking.",
+          "source_ref": "IN-103"
+        }
+      ],
+      "sources": [
+        {
+          "ref": "IN-103",
+          "source_type": "investigation_note",
+          "title": "Investigation note: rear dashcam review",
+          "dated": "2025-05-29",
+          "content": "Date of loss: 2025-05-20. The insured vehicle was stationary for eleven seconds before impact. Rear dashcam footage shows the van closing without braking. No contribution from the insured.",
+          "facts": {"incident_date": "2025-05-20", "point_of_impact": "rear"}
+        },
+        {
+          "ref": "DOC-103",
+          "source_type": "policy_document",
+          "title": "Personal auto policy schedule",
+          "dated": "2025-01-15",
+          "content": "Personal auto policy in force 2025-01-15 to 2026-01-15. Collision cover included. Exclusion: racing or speed contests.",
+          "facts": {"policy_status": "active"}
+        },
+        {
+          "ref": "EV-103-1",
+          "source_type": "evidence",
+          "evidence_type": "vehicle_photographs",
+          "title": "Photographs of rear damage",
+          "dated": "2025-05-21",
+          "content": "Photographs of a crushed rear bumper, a dented tailgate and broken tail lamps.",
+          "facts": {"point_of_impact": "rear"}
+        }
+      ]
+    },
+    {
+      "claim_id": "HC-104",
+      "title": "Intersection collision with conflicting accounts",
+      "line_of_business": "auto",
+      "region": "central",
+      "sensitivity": "standard",
+      "claimant_name": "Tobias Renner (fictional)",
+      "policy_number": "PA-0000104",
+      "asset": "2019 Ferrant Swift hatchback",
+      "location": "Mill St and Orchard Ln, Pell Junction",
+      "incident_date": "2025-08-12",
+      "reported_date": "2025-08-16",
+      "description": "The insured and a crossing vehicle collided in a signal-controlled intersection at dusk. Each driver said the other ran a red light. The insured vehicle was hit at the front left corner.",
+      "damage_description": "Front left fender, bumper and headlamp damaged. Front suspension out of alignment.",
+      "attributes": {
+        "loss_type": "vehicle_collision",
+        "damage_category": "front_end_damage",
+        "incident_context": "intersection_collision",
+        "severity": "moderate",
+        "coverage_context": "active_policy",
+        "liability_context": "shared_fault",
+        "vehicle_use": "personal",
+        "policy_exclusions": ["racing"],
+        "evidence_available": ["vehicle_photographs", "incident_report", "witness_statement", "policy_document"]
+      },
+      "resolution": {
+        "outcome": "paid_partial",
+        "summary": "Fault was split equally because the signal sequence could not be proved. The camera footage had already been overwritten when it was requested.",
+        "liability_finding": "Shared 50/50",
+        "applied_exclusion": null,
+        "settlement_amount": 3900,
+        "resolved_date": "2025-10-28"
+      },
+      "investigation_steps": [
+        {
+          "code": "obtain_traffic_camera_footage",
+          "finding": "The footage was requested 40 days after the loss and had been overwritten, so the signal dispute was never resolved.",
+          "source_ref": "IN-104"
+        },
+        {
+          "code": "reconcile_witness_statements",
+          "finding": "Two statements disagreed about the signal and neither could be corroborated.",
+          "source_ref": "EV-104-2"
+        }
+      ],
+      "sources": [
+        {
+          "ref": "IN-104",
+          "source_type": "investigation_note",
+          "title": "Investigation note: unresolved signal sequence",
+          "dated": "2025-09-23",
+          "content": "Date of loss: 2025-08-14. Traffic camera footage was requested 40 days after the loss and had been overwritten. The insured says they entered on green. No independent evidence of the signal sequence is available.",
+          "facts": {"incident_date": "2025-08-14", "signal_for_insured": "green", "point_of_impact": "front"}
+        },
+        {
+          "ref": "DOC-104",
+          "source_type": "policy_document",
+          "title": "Personal auto policy schedule",
+          "dated": "2025-02-01",
+          "content": "Personal auto policy in force 2025-02-01 to 2026-02-01. Collision cover included. Exclusion: racing or speed contests.",
+          "facts": {"policy_status": "active"}
+        },
+        {
+          "ref": "EV-104-1",
+          "source_type": "evidence",
+          "evidence_type": "incident_report",
+          "title": "Police incident report",
+          "dated": "2025-08-12",
+          "content": "Date of loss: 2025-08-12. Two-vehicle collision at a signal-controlled intersection. Both drivers claim right of way. No citation issued.",
+          "facts": {"incident_date": "2025-08-12"}
+        },
+        {
+          "ref": "EV-104-2",
+          "source_type": "evidence",
+          "evidence_type": "witness_statement",
+          "title": "Statement from a shop employee",
+          "dated": "2025-08-19",
+          "content": "The witness heard the impact and looked up. They believe the light facing the insured was red at that moment.",
+          "facts": {"signal_for_insured": "red"}
+        }
+      ]
+    },
+    {
+      "claim_id": "HC-105",
+      "title": "Burst supply pipe under a kitchen sink",
+      "line_of_business": "property",
+      "region": "west",
+      "sensitivity": "standard",
+      "claimant_name": "Annika Sorrel (fictional)",
+      "policy_number": "HO-0000105",
+      "asset": "Two-storey detached home, built 1994",
+      "location": "14 Fennel Court, Larkfield",
+      "incident_date": "2025-01-19",
+      "reported_date": "2025-01-20",
+      "description": "A supply pipe under the kitchen sink burst overnight and flooded the ground floor. The contractor also found older rot in the cabinet base.",
+      "damage_description": "Water damage to kitchen cabinets, laminate flooring and drywall. Older rot in the cabinet base and subfloor.",
+      "attributes": {
+        "loss_type": "water_damage",
+        "damage_category": "water_intrusion",
+        "incident_context": "plumbing_failure",
+        "severity": "moderate",
+        "coverage_context": "active_policy",
+        "liability_context": "not_applicable",
+        "vehicle_use": "not_applicable",
+        "policy_exclusions": ["gradual_seepage"],
+        "evidence_available": ["property_photographs", "contractor_report", "repair_estimate", "policy_document"]
+      },
+      "resolution": {
+        "outcome": "paid_partial",
+        "summary": "Sudden water damage was paid. The older rot was declined under the gradual seepage exclusion.",
+        "liability_finding": "Not applicable",
+        "applied_exclusion": "gradual_seepage",
+        "settlement_amount": 11200,
+        "resolved_date": "2025-03-14"
+      },
+      "investigation_steps": [
+        {
+          "code": "obtain_contractor_cause_report",
+          "finding": "The plumber's report separated the sudden burst from an older slow leak, which set the split between covered and excluded damage.",
+          "source_ref": "IN-105"
+        }
+      ],
+      "sources": [
+        {
+          "ref": "IN-105",
+          "source_type": "investigation_note",
+          "title": "Investigation note: sudden versus gradual damage",
+          "dated": "2025-02-03",
+          "content": "Date of loss: 2025-01-19. The plumber identified a fresh split in the supply pipe and a separate long-running leak at the drain joint. Moisture readings support treating the flooring as sudden damage and the cabinet base as gradual damage.",
+          "facts": {"incident_date": "2025-01-19", "cause": "supply_pipe_burst"}
+        },
+        {
+          "ref": "DOC-105",
+          "source_type": "policy_document",
+          "title": "Homeowners policy schedule",
+          "dated": "2024-06-01",
+          "content": "Homeowners policy in force 2024-06-01 to 2025-06-01. Sudden and accidental water discharge is covered. Exclusion: continuous or repeated seepage over 14 days or more.",
+          "facts": {"policy_status": "active"}
+        },
+        {
+          "ref": "EV-105-1",
+          "source_type": "evidence",
+          "evidence_type": "contractor_report",
+          "title": "Plumber's cause report",
+          "dated": "2025-01-22",
+          "content": "Fresh longitudinal split in the cold supply pipe. Separate mineral staining at the drain joint suggests a slow leak lasting several months.",
+          "facts": {"cause": "supply_pipe_burst"}
+        }
+      ]
+    },
+    {
+      "claim_id": "HC-106",
+      "title": "Kitchen fire started on a stovetop",
+      "line_of_business": "property",
+      "region": "central",
+      "sensitivity": "standard",
+      "claimant_name": "Desmond Achterberg (fictional)",
+      "policy_number": "HO-0000106",
+      "asset": "Third-floor condominium, built 2008",
+      "location": "Unit 3C, 80 Weaver St, Pell Junction",
+      "incident_date": "2025-03-30",
+      "reported_date": "2025-03-30",
+      "description": "Oil in a pan caught fire on the stovetop and spread to the range hood and upper cabinets. The fire service put it out within 20 minutes.",
+      "damage_description": "Range hood, upper cabinets and ceiling burned. Smoke damage in the kitchen and living room.",
+      "attributes": {
+        "loss_type": "fire_damage",
+        "damage_category": "fire_smoke_damage",
+        "incident_context": "kitchen_fire",
+        "severity": "severe",
+        "coverage_context": "active_policy",
+        "liability_context": "insured_at_fault",
+        "vehicle_use": "not_applicable",
+        "policy_exclusions": ["intentional_damage"],
+        "evidence_available": ["property_photographs", "fire_report", "repair_estimate", "policy_document"]
+      },
+      "resolution": {
+        "outcome": "paid",
+        "summary": "Accidental fire was covered. Smoke cleaning and cabinet replacement were paid in full less the deductible.",
+        "liability_finding": "Accidental, insured negligence did not affect cover",
+        "applied_exclusion": null,
+        "settlement_amount": 27650,
+        "resolved_date": "2025-06-12"
+      },
+      "investigation_steps": [
+        {
+          "code": "obtain_fire_service_report",
+          "finding": "The fire service recorded an accidental cooking fire, which ruled out the intentional damage exclusion.",
+          "source_ref": "IN-106"
+        }
+      ],
+      "sources": [
+        {
+          "ref": "IN-106",
+          "source_type": "investigation_note",
+          "title": "Investigation note: origin and cause",
+          "dated": "2025-04-11",
+          "content": "Date of loss: 2025-03-30. The fire service report records an accidental cooking fire with its origin at the front left burner. No sign of accelerants. No reason to consider the intentional damage exclusion.",
+          "facts": {"incident_date": "2025-03-30", "cause": "cooking_fire"}
+        },
+        {
+          "ref": "DOC-106",
+          "source_type": "policy_document",
+          "title": "Condominium unit owner policy schedule",
+          "dated": "2024-11-01",
+          "content": "Unit owner policy in force 2024-11-01 to 2025-11-01. Fire and smoke damage covered. Exclusion: damage caused intentionally by an insured person.",
+          "facts": {"policy_status": "active"}
+        },
+        {
+          "ref": "EV-106-1",
+          "source_type": "evidence",
+          "evidence_type": "fire_report",
+          "title": "Fire service incident report",
+          "dated": "2025-04-02",
+          "content": "Date of loss: 2025-03-30. Cooking oil ignition at the front left burner. Classified as accidental.",
+          "facts": {"incident_date": "2025-03-30", "cause": "cooking_fire"}
+        }
+      ]
+    },
+    {
+      "claim_id": "HC-107",
+      "title": "Intersection collision referred to special investigations",
+      "line_of_business": "auto",
+      "region": "west",
+      "sensitivity": "restricted",
+      "claimant_name": "Name withheld (fictional)",
+      "policy_number": "PA-0000107",
+      "asset": "2018 Calder Meridian sedan",
+      "location": "Harbor Ave and 12th St, Larkfield",
+      "incident_date": "2025-06-07",
+      "reported_date": "2025-06-07",
+      "description": "The insured reported going straight through a signal-controlled intersection when an oncoming vehicle turned left across their path. The special investigations unit later linked both drivers to earlier claims.",
+      "damage_description": "Front bumper, hood and radiator damaged. Some of the damage showed corrosion that predated the reported loss.",
+      "attributes": {
+        "loss_type": "vehicle_collision",
+        "damage_category": "front_end_damage",
+        "incident_context": "intersection_collision",
+        "severity": "moderate",
+        "coverage_context": "coverage_in_question",
+        "liability_context": "under_investigation",
+        "vehicle_use": "personal",
+        "policy_exclusions": ["racing", "intentional_damage"],
+        "evidence_available": ["vehicle_photographs", "incident_report", "policy_document"]
+      },
+      "resolution": {
+        "outcome": "withdrawn",
+        "summary": "The claim was withdrawn after a request for an examination under oath.",
+        "liability_finding": "Not determined",
+        "applied_exclusion": null,
+        "settlement_amount": 0,
+        "resolved_date": "2025-09-15"
+      },
+      "investigation_steps": [
+        {
+          "code": "inspect_for_prior_damage",
+          "finding": "Corrosion in the hood crease showed that part of the damage was older than the reported loss.",
+          "source_ref": "IN-107"
+        }
+      ],
+      "sources": [
+        {
+          "ref": "IN-107",
+          "source_type": "investigation_note",
+          "title": "Restricted note: special investigations referral",
+          "dated": "2025-07-18",
+          "content": "Date of loss: 2025-06-07. RESTRICTED. Corrosion in the hood crease predates the reported loss. Both drivers appear together in earlier claims. An examination under oath was requested.",
+          "facts": {"incident_date": "2025-06-07", "point_of_impact": "front"}
+        },
+        {
+          "ref": "DOC-107",
+          "source_type": "policy_document",
+          "title": "Personal auto policy schedule",
+          "dated": "2025-05-20",
+          "content": "Personal auto policy in force 2025-05-20 to 2026-05-20. Collision cover included. Exclusions: racing or speed contests; damage caused intentionally.",
+          "facts": {"policy_status": "active"}
+        }
+      ]
+    },
+    {
+      "claim_id": "HC-108",
+      "title": "Hail damage with an incomplete file",
+      "line_of_business": "auto",
+      "region": "central",
+      "sensitivity": "standard",
+      "claimant_name": "Priya Lindqvist (fictional)",
+      "policy_number": "PA-0000108",
+      "asset": "2023 Norwick Pico hatchback",
+      "location": "Public parking lot, Weaver St, Pell Junction",
+      "incident_date": "2025-04-27",
+      "reported_date": "2025-06-02",
+      "description": "The insured's parked vehicle was hit by hail during a storm. The loss was reported five weeks later, after some dents had been repaired.",
+      "damage_description": "Dents across the hood, roof and trunk. Cracked windshield.",
+      "attributes": {
+        "loss_type": "weather_damage",
+        "damage_category": "hail_damage",
+        "incident_context": "storm_event",
+        "severity": "minor",
+        "coverage_context": "unknown",
+        "liability_context": "not_applicable",
+        "vehicle_use": "personal",
+        "policy_exclusions": [],
+        "evidence_available": ["weather_report"]
+      },
+      "resolution": {
+        "outcome": "paid_partial",
+        "summary": "Only the windshield was paid. The dents could not be verified because there were no photographs from before the repair.",
+        "liability_finding": "Not applicable",
+        "applied_exclusion": null,
+        "settlement_amount": 640,
+        "resolved_date": "2025-07-21"
+      },
+      "investigation_steps": [
+        {
+          "code": "obtain_weather_records",
+          "finding": "Weather records confirmed hail at the location on the reported date.",
+          "source_ref": "IN-108"
+        }
+      ],
+      "sources": [
+        {
+          "ref": "IN-108",
+          "source_type": "investigation_note",
+          "title": "Investigation note: late report",
+          "dated": "2025-06-20",
+          "content": "Date of loss: 2025-04-27. Weather records confirm hail at this location. No photographs were taken before the repair. The policy schedule is missing from the file and was not recovered before closure.",
+          "facts": {"incident_date": "2025-04-27", "cause": "hail"}
+        },
+        {
+          "ref": "EV-108-1",
+          "source_type": "evidence",
+          "evidence_type": "weather_report",
+          "title": "Regional weather summary",
+          "dated": "2025-06-10",
+          "content": "Hail up to 3 cm recorded in Pell Junction on 2025-04-27 between 16:10 and 16:35.",
+          "facts": {"cause": "hail"}
+        }
+      ]
+    }
+  ]
+}

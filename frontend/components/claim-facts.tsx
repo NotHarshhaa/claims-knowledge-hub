@@ -1,0 +1,84 @@
+import { SourceList } from "@/components/source-list";
+import { EvidenceForm } from "@/components/evidence-form";
+import { formatDate, label } from "@/lib/format";
+import type { AnalysisResult, ClaimAttributes, ClaimDetail } from "@/types/api";
+
+const ATTRIBUTES: [keyof ClaimAttributes, string][] = [
+  ["loss_type", "Type of loss"],
+  ["incident_context", "Circumstances"],
+  ["damage_category", "Damage"],
+  ["severity", "Severity"],
+  ["coverage_context", "Policy status"],
+  ["liability_context", "Liability"],
+  ["vehicle_use", "Vehicle use"],
+];
+
+/** The claim file: what happened, how it was classified, and its documents. */
+export function ClaimFacts({ claim, analysis }: { claim: ClaimDetail; analysis?: AnalysisResult }) {
+  const attributes = analysis?.attributes ?? claim.attributes;
+  const exclusions = attributes.policy_exclusions.map(label).join(", ");
+  return (
+    <div className="flex flex-col gap-6 text-sm">
+      <section>
+        <h2 className="text-base font-semibold">What happened</h2>
+        <p className="mt-1.5 leading-relaxed">{claim.description}</p>
+        <p className="mt-2 leading-relaxed">{claim.damage_description}</p>
+      </section>
+      <section>
+        <h2 className="text-base font-semibold">Claim details</h2>
+        <dl className="mt-1.5 grid grid-cols-[7rem_1fr] gap-x-3 gap-y-1.5">
+          <Fact name="Claimant" value={claim.claimant_name} />
+          <Fact name="Policy" value={claim.policy_number} mono />
+          <Fact name="Insured item" value={claim.asset} />
+          <Fact name="Location" value={claim.location} />
+          <Fact name="Date of loss" value={formatDate(claim.incident_date)} />
+          <Fact name="Reported" value={formatDate(claim.reported_date)} />
+          {ATTRIBUTES.filter(([key]) => attributes[key] !== "not_applicable").map(([key, name]) => (
+            <Fact
+              key={key}
+              name={name}
+              value={label(attributes[key] as string)}
+              note={
+                analysis?.attribute_origins[key] === "extracted"
+                  ? "Read from the description"
+                  : undefined
+              }
+            />
+          ))}
+          <Fact name="Exclusions" value={exclusions || "None listed"} />
+        </dl>
+      </section>
+      <section>
+        <h2 className="text-base font-semibold">Documents</h2>
+        <SourceList sources={claim.sources} />
+        {claim.kind === "new" && (
+          <div className="mt-3">
+            <EvidenceForm claimId={claim.claim_id} />
+          </div>
+        )}
+      </section>
+    </div>
+  );
+}
+
+function Fact({
+  name,
+  value,
+  note,
+  mono = false,
+}: {
+  name: string;
+  value: string;
+  note?: string;
+  mono?: boolean;
+}) {
+  return (
+    <>
+      <dt className="text-muted-foreground">{name}</dt>
+      <dd className={mono ? "font-mono" : undefined}>
+        {value}
+        {note && <span className="block text-xs text-muted-foreground">{note}</span>}
+      </dd>
+    </>
+  );
+}

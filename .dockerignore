@@ -1,0 +1,15 @@
+.git
+.env
+.env.*
+**/__pycache__
+**/.venv
+**/venv
+**/.pytest_cache
+**/.ruff_cache
+**/node_modules
+**/.next
+**/*.db
+data/claims/*
+data/evidence/*
+!data/evidence/README.md
+docs

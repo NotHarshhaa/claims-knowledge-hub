@@ -1,0 +1,96 @@
+{
+  "notice": "FICTIONAL DATA. Every person, policy, place, company and event in this file is invented for development and testing. Nothing here describes a real customer, insurer or claim.",
+  "claims": [
+    {
+      "claim_id": "NEW-001",
+      "title": "Evening intersection collision, signal disputed",
+      "line_of_business": "auto",
+      "region": "west",
+      "sensitivity": "standard",
+      "claimant_name": "Rowan Castellane (fictional)",
+      "policy_number": "PA-0000901",
+      "asset": "2023 Calder Meridian sedan",
+      "location": "Harbor Ave and 9th St, Larkfield",
+      "incident_date": "2026-12-14",
+      "reported_date": "2026-12-15",
+      "description": "The insured was driving straight through a signal-controlled intersection on a rainy evening when an oncoming vehicle turned left across their path. The front of the insured vehicle struck the turning vehicle. Both drivers say they had a green light.",
+      "damage_description": "Front bumper, hood, radiator and left headlamp damaged. Vehicle was towed.",
+      "attributes": {
+        "loss_type": "vehicle_collision",
+        "damage_category": "front_end_damage",
+        "incident_context": "intersection_collision",
+        "severity": "moderate",
+        "coverage_context": "active_policy",
+        "liability_context": "under_investigation",
+        "vehicle_use": "unknown",
+        "policy_exclusions": ["racing"],
+        "evidence_available": ["vehicle_photographs", "incident_report", "policy_document"]
+      },
+      "sources": [
+        {
+          "ref": "DOC-901",
+          "source_type": "policy_document",
+          "title": "Personal auto policy schedule",
+          "dated": "2026-07-01",
+          "content": "Personal auto policy in force 2026-07-01 to 2027-07-01. Collision cover included with a 500 deductible. Exclusion: racing or speed contests.",
+          "facts": {"policy_status": "active"}
+        },
+        {
+          "ref": "EV-901-1",
+          "source_type": "evidence",
+          "evidence_type": "vehicle_photographs",
+          "title": "Photographs taken at the tow yard",
+          "dated": "2026-12-15",
+          "content": "Nine photographs of front-end damage: bumper, hood, radiator and left headlamp.",
+          "facts": {"point_of_impact": "front"}
+        },
+        {
+          "ref": "EV-901-2",
+          "source_type": "evidence",
+          "evidence_type": "incident_report",
+          "title": "Police incident report",
+          "dated": "2026-12-14",
+          "content": "Date of loss: 2026-12-14. Two-vehicle collision at a signal-controlled intersection. Both drivers report a green signal. No citation issued.",
+          "facts": {"incident_date": "2026-12-14"}
+        }
+      ]
+    },
+    {
+      "claim_id": "NEW-002",
+      "title": "Moored sailboat damaged when a dock cleat failed",
+      "line_of_business": "marine",
+      "region": "west",
+      "sensitivity": "standard",
+      "claimant_name": "Quentin Abara (fictional)",
+      "policy_number": "MR-0000902",
+      "asset": "2015 Tern 28 sailboat",
+      "location": "Slip 41, Larkfield Marina",
+      "incident_date": "2026-12-05",
+      "reported_date": "2026-12-07",
+      "description": "A dock cleat pulled loose in high winds. The moored sailboat swung into the pier and its hull was holed above the waterline.",
+      "damage_description": "Hull breach on the starboard side, bent stanchions and a damaged rudder.",
+      "attributes": {
+        "loss_type": "watercraft_damage",
+        "damage_category": "hull_damage",
+        "incident_context": "mooring_failure",
+        "severity": "severe",
+        "coverage_context": "active_policy",
+        "liability_context": "under_investigation",
+        "vehicle_use": "not_applicable",
+        "policy_exclusions": ["wear_and_tear"],
+        "evidence_available": ["property_photographs"]
+      },
+      "sources": [
+        {
+          "ref": "EV-902-1",
+          "source_type": "evidence",
+          "evidence_type": "property_photographs",
+          "title": "Photographs of the hull and dock",
+          "dated": "2026-12-07",
+          "content": "Photographs of a starboard hull breach, bent stanchions and an empty cleat mount with corroded bolts.",
+          "facts": {"cause": "cleat_failure"}
+        }
+      ]
+    }
+  ]
+}

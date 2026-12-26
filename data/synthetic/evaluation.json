@@ -1,0 +1,170 @@
+{
+  "notice": "FICTIONAL DATA. Labelled test cases for retrieval and reasoning. Relevance: 3 closely comparable, 2 relevant with differences, 1 loosely related.",
+  "cases": [
+    {
+      "id": "close-match",
+      "scenario": "Close match",
+      "claim_id": "NEW-001",
+      "relevant": {"HC-101": 3, "HC-104": 2, "HC-102": 2, "HC-103": 1},
+      "expect": {"status": "matches_found", "comparable": ["HC-101"]}
+    },
+    {
+      "id": "misleading-near-match",
+      "scenario": "Misleading near-match",
+      "claim_id": "NEW-001",
+      "expect": {"near_match": ["HC-102"]}
+    },
+    {
+      "id": "no-match-other-line",
+      "scenario": "No match",
+      "claim_id": "NEW-002",
+      "expect": {"status": "no_match"}
+    },
+    {
+      "id": "no-match-same-line",
+      "scenario": "No match",
+      "claim": {
+        "claim_id": "EVAL-VANDALISM",
+        "title": "Paint scratched along a parked car",
+        "line_of_business": "auto",
+        "region": "west",
+        "claimant_name": "Test claimant (fictional)",
+        "policy_number": "PA-0009001",
+        "asset": "2020 Ferrant Swift hatchback",
+        "location": "Residential street, Larkfield",
+        "incident_date": "2026-11-02",
+        "reported_date": "2026-11-03",
+        "description": "The insured found their car keyed overnight. Nobody saw who did it.",
+        "damage_description": "Deep scratches along the paint on both doors."
+      },
+      "expect": {"status": "no_match"}
+    },
+    {
+      "id": "conflicting-evidence",
+      "scenario": "Conflicting evidence",
+      "claim_id": "NEW-001",
+      "expect": {"contradictions": {"HC-104": ["incident_date", "signal_for_insured"]}}
+    },
+    {
+      "id": "missing-evidence",
+      "scenario": "Missing evidence",
+      "claim": {
+        "claim_id": "EVAL-HAIL",
+        "title": "Hail damage to a parked car",
+        "line_of_business": "auto",
+        "region": "central",
+        "claimant_name": "Test claimant (fictional)",
+        "policy_number": "PA-0009002",
+        "asset": "2022 Norwick Pico hatchback",
+        "location": "Driveway, Pell Junction",
+        "incident_date": "2026-05-11",
+        "reported_date": "2026-05-12",
+        "description": "Hail fell during a storm and dented the insured's parked vehicle.",
+        "damage_description": "Dents across the hood and roof, and a cracked windshield. Minor hail damage."
+      },
+      "relevant": {"HC-108": 3},
+      "expect": {
+        "status": "matches_found",
+        "gaps": {
+          "HC-108": ["policy_document", "vehicle_photographs"],
+          "EVAL-HAIL": ["vehicle_photographs", "weather_report"]
+        }
+      }
+    },
+    {
+      "id": "unauthorized-access",
+      "scenario": "Unauthorized access",
+      "claim_id": "NEW-001",
+      "role": "adjuster",
+      "expect": {"hidden": ["HC-107"]}
+    },
+    {
+      "id": "authorized-access",
+      "scenario": "Unauthorized access",
+      "claim_id": "NEW-001",
+      "role": "supervisor",
+      "relevant": {"HC-101": 3, "HC-104": 2, "HC-102": 2, "HC-107": 2, "HC-103": 1},
+      "expect": {"near_match": ["HC-107"]}
+    },
+    {
+      "id": "rear-end",
+      "scenario": "Close match",
+      "claim": {
+        "claim_id": "EVAL-REAR",
+        "title": "Rear-ended while waiting in traffic",
+        "line_of_business": "auto",
+        "region": "west",
+        "claimant_name": "Test claimant (fictional)",
+        "policy_number": "PA-0009003",
+        "asset": "2021 Norwick Atlas SUV",
+        "location": "Route 18, Larkfield",
+        "incident_date": "2026-09-08",
+        "reported_date": "2026-09-08",
+        "description": "The insured was stopped in slow traffic and was rear-ended by a truck.",
+        "damage_description": "Rear bumper and tailgate crushed. Vehicle was towed."
+      },
+      "relevant": {"HC-103": 3},
+      "expect": {"status": "matches_found"}
+    },
+    {
+      "id": "burst-pipe",
+      "scenario": "Close match",
+      "claim": {
+        "claim_id": "EVAL-PIPE",
+        "title": "Burst pipe flooded a bathroom",
+        "line_of_business": "property",
+        "region": "west",
+        "claimant_name": "Test claimant (fictional)",
+        "policy_number": "HO-0009004",
+        "asset": "Single-storey home, built 1988",
+        "location": "Fennel Court, Larkfield",
+        "incident_date": "2026-01-25",
+        "reported_date": "2026-01-26",
+        "description": "A supply pipe burst overnight and flooded the bathroom and hallway floor.",
+        "damage_description": "Water damage to flooring and drywall.",
+        "attributes": {"severity": "moderate", "coverage_context": "active_policy"}
+      },
+      "relevant": {"HC-105": 3},
+      "expect": {"status": "matches_found", "near_match": ["HC-105"]}
+    },
+    {
+      "id": "stove-fire",
+      "scenario": "Close match",
+      "claim": {
+        "claim_id": "EVAL-FIRE",
+        "title": "Cooking fire on a stovetop",
+        "line_of_business": "property",
+        "region": "central",
+        "claimant_name": "Test claimant (fictional)",
+        "policy_number": "HO-0009005",
+        "asset": "Second-floor apartment",
+        "location": "Weaver St, Pell Junction",
+        "incident_date": "2026-03-14",
+        "reported_date": "2026-03-14",
+        "description": "Oil caught fire on the stovetop and the fire spread to the cabinets.",
+        "damage_description": "Burned cabinets and smoke damage in the kitchen."
+      },
+      "relevant": {"HC-106": 3},
+      "expect": {"status": "matches_found"}
+    },
+    {
+      "id": "lane-change",
+      "scenario": "Weak match",
+      "claim": {
+        "claim_id": "EVAL-LANE",
+        "title": "Side-swiped during a lane change",
+        "line_of_business": "auto",
+        "region": "central",
+        "claimant_name": "Test claimant (fictional)",
+        "policy_number": "PA-0009006",
+        "asset": "2024 Calder Meridian sedan",
+        "location": "Route 18, Pell Junction",
+        "incident_date": "2026-10-19",
+        "reported_date": "2026-10-20",
+        "description": "Another car was changing lanes and side-swiped the insured vehicle, which was towed.",
+        "damage_description": "Damage to both doors and the side mirror."
+      },
+      "expect": {"status": "weak_matches"}
+    }
+  ]
+}
