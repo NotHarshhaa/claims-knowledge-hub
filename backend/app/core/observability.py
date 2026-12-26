@@ -1,21 +1,51 @@
 """Logging and tracing. Traces are only exported when an endpoint is configured."""
 
+import json
 import logging
+from datetime import UTC, datetime
 from functools import lru_cache
 
 from fastapi import FastAPI
 from opentelemetry import trace
 
 from app.core.config import get_settings
+from app.core.http import request_id
 
 tracer = trace.get_tracer("claims-knowledge-hub")
 
 
+class JsonFormatter(logging.Formatter):
+    def format(self, record: logging.LogRecord) -> str:
+        entry = {
+            "at": datetime.fromtimestamp(record.created, UTC).isoformat(),
+            "level": record.levelname,
+            "logger": record.name,
+            "request": record.request_id,
+            "message": record.getMessage(),
+        }
+        if record.exc_info:
+            entry["error"] = self.formatException(record.exc_info)
+        return json.dumps(entry, ensure_ascii=False)
+
+
+def _add_request_id(record: logging.LogRecord) -> bool:
+    record.request_id = request_id.get()
+    return True
+
+
 def configure_logging() -> None:
-    logging.basicConfig(
-        level=get_settings().log_level.upper(),
-        format="%(asctime)s %(levelname)s %(name)s: %(message)s",
+    settings = get_settings()
+    handler = logging.StreamHandler()
+    handler.addFilter(_add_request_id)
+    handler.setFormatter(
+        JsonFormatter()
+        if settings.log_format == "json"
+        else logging.Formatter("%(asctime)s %(levelname)s [%(request_id)s] %(name)s: %(message)s")
     )
+    logging.basicConfig(level=settings.log_level.upper(), handlers=[handler])
+    logging.getLogger("alembic.runtime.plugins").setLevel(logging.WARNING)
+    # Each request is logged by app.core.http, which leaves out what people searched for.
+    logging.getLogger("uvicorn.access").disabled = True
 
 
 def configure_tracing(app: FastAPI) -> None:

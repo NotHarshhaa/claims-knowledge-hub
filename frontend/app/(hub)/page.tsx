@@ -1,15 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { ClaimTable } from "@/components/claim-table";
+import { ClaimList } from "@/components/claim-list";
 import { ContentSkeleton } from "@/components/page-skeleton";
 import { PageTitle } from "@/components/page-title";
 import { buttonVariants } from "@/components/ui/button";
-import { getClaims } from "@/lib/api";
 
 export const metadata: Metadata = { title: "Open claims" };
 
-export default function OpenClaimsPage() {
+export default function OpenClaimsPage({ searchParams }: PageProps<"/">) {
   return (
     <>
       <PageTitle
@@ -22,16 +21,13 @@ export default function OpenClaimsPage() {
         }
       />
       <Suspense fallback={<ContentSkeleton />}>
-        <OpenClaims />
+        <ClaimList
+          kind="new"
+          path="/"
+          searchParams={searchParams}
+          empty="No open claims in your regions. Create one to get started."
+        />
       </Suspense>
     </>
   );
-}
-
-async function OpenClaims() {
-  const claims = await getClaims("new");
-  if (claims.length === 0) {
-    return <p>No open claims in your regions. Create one to get started.</p>;
-  }
-  return <ClaimTable claims={claims} kind="new" />;
 }

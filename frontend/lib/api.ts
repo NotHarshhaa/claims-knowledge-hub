@@ -4,9 +4,13 @@ import { cache } from "react";
 import { getToken } from "@/lib/session";
 import type {
   AnalysisDetail,
+  AnalysisSummary,
   AuditEntry,
   ClaimDetail,
   ClaimSummary,
+  Insights,
+  Page,
+  UserDetail,
   UserProfile,
 } from "@/types/api";
 
@@ -58,6 +62,8 @@ export async function apiRequest(path: string, init: RequestInit = {}): Promise<
 export async function api<T>(path: string, init?: RequestInit): Promise<T> {
   const response = await apiRequest(path, init);
   if (response.status === 401) redirect("/login");
+  // Someone with a temporary password can only go to the page where they replace it.
+  if (response.headers.get("X-Password-Change")) redirect("/account");
   if (!response.ok) {
     throw new ApiError(
       response.status,
@@ -79,8 +85,25 @@ async function orNotFound<T>(request: Promise<T>): Promise<T> {
 /** Shared by every component in one request, so the profile is only fetched once. */
 export const getProfile = cache(() => api<UserProfile>("/auth/me"));
 
-export const getClaims = (kind: "new" | "historical") =>
-  api<ClaimSummary[]>(`/claims?kind=${kind}&limit=200`);
+export const PAGE_SIZE = 25;
+
+/** Build a query string from the filters that are set. */
+function toQuery(filters: Record<string, string | number | boolean | undefined>): string {
+  const used = Object.entries(filters).filter(([, value]) => value !== undefined && value !== "");
+  return new URLSearchParams(used.map(([name, value]) => [name, String(value)])).toString();
+}
+
+export interface ClaimFilters {
+  q?: string;
+  line_of_business?: string;
+  region?: string;
+  sort?: string;
+}
+
+export const getClaims = (kind: "new" | "historical", filters: ClaimFilters, page: number) =>
+  api<Page<ClaimSummary>>(
+    `/claims?${toQuery({ ...filters, kind, limit: PAGE_SIZE, offset: (page - 1) * PAGE_SIZE })}`,
+  );
 
 export const getClaim = cache((id: string) =>
   orNotFound(api<ClaimDetail>(`/claims/${encodeURIComponent(id)}`)),
@@ -89,5 +112,27 @@ export const getClaim = cache((id: string) =>
 export const getAnalysis = (id: string) =>
   orNotFound(api<AnalysisDetail>(`/analyses/${encodeURIComponent(id)}`));
 
-export const getAuditEvents = (deniedOnly: boolean) =>
-  api<AuditEntry[]>(`/audit?limit=200&denied_only=${deniedOnly}`);
+export const getAnalyses = (claimId: string) =>
+  orNotFound(api<AnalysisSummary[]>(`/claims/${encodeURIComponent(claimId)}/analyses`));
+
+export interface AuditFilters {
+  actor?: string;
+  resource?: string;
+  action?: string;
+  since?: string;
+  until?: string;
+  denied_only?: boolean;
+}
+
+export const auditQuery = (filters: AuditFilters) => toQuery({ ...filters });
+
+export const getAuditEvents = (filters: AuditFilters, page: number) =>
+  api<Page<AuditEntry>>(
+    `/audit?${toQuery({ ...filters, limit: AUDIT_PAGE_SIZE, offset: (page - 1) * AUDIT_PAGE_SIZE })}`,
+  );
+
+export const AUDIT_PAGE_SIZE = 50;
+
+export const getInsights = (days: number) => api<Insights>(`/insights?days=${days}`);
+
+export const getUsers = () => api<UserDetail[]>("/users");

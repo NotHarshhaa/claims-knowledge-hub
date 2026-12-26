@@ -11,7 +11,7 @@ from typing import Protocol, TypeVar
 
 from pydantic import BaseModel, ValidationError
 
-from app.core.config import get_settings
+from app.core.config import Settings, get_settings
 from app.core.observability import get_langfuse
 
 logger = logging.getLogger(__name__)
@@ -37,8 +37,29 @@ class LLMUsage:
     output_tokens: int = 0
 
 
+@dataclass(frozen=True)
+class Image:
+    data: bytes
+    content_type: str
+
+
 class LLMClient(Protocol):
-    def generate(self, task: str, prompt: str, schema: type[T], usage: LLMUsage) -> T: ...
+    def generate(
+        self,
+        task: str,
+        prompt: str,
+        schema: type[T],
+        usage: LLMUsage,
+        image: Image | None = None,
+    ) -> T: ...
+
+
+def gemini_http_options(types, settings: Settings):
+    """Time limit and retries for busy or briefly unavailable servers."""
+    return types.HttpOptions(
+        timeout=settings.llm_timeout_seconds * 1000,
+        retry_options=types.HttpRetryOptions(attempts=3),
+    )
 
 
 class GeminiClient:
@@ -51,26 +72,39 @@ class GeminiClient:
         self._types = types
         self._client = genai.Client(
             api_key=settings.gemini_api_key.get_secret_value(),
-            http_options=types.HttpOptions(timeout=settings.llm_timeout_seconds * 1000),
+            http_options=gemini_http_options(types, settings),
         )
 
-    def generate(self, task: str, prompt: str, schema: type[T], usage: LLMUsage) -> T:
+    def generate(
+        self,
+        task: str,
+        prompt: str,
+        schema: type[T],
+        usage: LLMUsage,
+        image: Image | None = None,
+    ) -> T:
         langfuse = get_langfuse()
         if langfuse is None:
-            return self._call(prompt, schema, usage)[0]
+            return self._call(prompt, schema, usage, image)[0]
         with langfuse.start_as_current_observation(
             name=task, as_type="generation", model=self.model, input=prompt
         ) as observation:
-            result, tokens = self._call(prompt, schema, usage)
+            result, tokens = self._call(prompt, schema, usage, image)
             observation.update(output=result.model_dump(mode="json"), usage_details=tokens)
             return result
 
-    def _call(self, prompt: str, schema: type[T], usage: LLMUsage) -> tuple[T, dict[str, int]]:
+    def _call(
+        self, prompt: str, schema: type[T], usage: LLMUsage, image: Image | None
+    ) -> tuple[T, dict[str, int]]:
         usage.calls += 1
+        contents = [prompt]
+        if image is not None:
+            part = self._types.Part.from_bytes(data=image.data, mime_type=image.content_type)
+            contents.insert(0, part)
         try:
             response = self._client.models.generate_content(
                 model=self.model,
-                contents=prompt,
+                contents=contents,
                 config=self._types.GenerateContentConfig(
                     system_instruction=SYSTEM_RULES,
                     response_mime_type="application/json",

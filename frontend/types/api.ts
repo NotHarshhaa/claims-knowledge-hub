@@ -7,6 +7,55 @@ export interface UserProfile {
   full_name: string;
   role: Role;
   regions: string[];
+  must_change_password: boolean;
+}
+
+export interface UserDetail extends UserProfile {
+  is_active: boolean;
+}
+
+export interface Token {
+  access_token: string;
+  expires_in: number;
+}
+
+export interface NewPassword {
+  user: UserDetail;
+  temporary_password: string;
+}
+
+export interface Page<T> {
+  items: T[];
+  total: number;
+}
+
+export interface ImportReport {
+  saved: boolean;
+  added: string[];
+  skipped: string[];
+  problems: { claim: string; message: string }[];
+}
+
+export interface Insights {
+  days: number;
+  open_claims: number;
+  resolved_claims: number;
+  not_analyzed: number;
+  awaiting_review: number;
+  out_of_date: number;
+  analyses: number;
+  by_status: Partial<Record<RetrievalStatus, number>>;
+  by_review: Partial<Record<ReviewDecision | "not_reviewed", number>>;
+  per_day: { day: string; analyses: number }[];
+  median_ms: number | null;
+  slowest_ms: number | null;
+  steps: { step: string; average_ms: number }[];
+  llm_calls: number;
+  input_tokens: number;
+  output_tokens: number;
+  estimated_cost_usd: number;
+  statements_checked: number;
+  statements_removed: number;
 }
 
 export type RetrievalStatus = "matches_found" | "weak_matches" | "no_match";
@@ -26,6 +75,7 @@ export interface ClaimSummary {
   outcome: string | null;
   latest_analysis_id: string | null;
   latest_analysis_status: RetrievalStatus | null;
+  latest_analysis_is_outdated: boolean;
   latest_review_decision: ReviewDecision | null;
 }
 
@@ -56,6 +106,10 @@ export interface SourceSummary {
   evidence_type: string | null;
   title: string;
   dated: string | null;
+  added_by: string | null;
+  added_at: string | null;
+  withdrawn_by: string | null;
+  withdrawn_at: string | null;
 }
 
 export interface SourceDetail extends SourceSummary {
@@ -63,9 +117,11 @@ export interface SourceDetail extends SourceSummary {
   claim_title: string;
   content: string;
   has_file: boolean;
+  can_withdraw: boolean;
 }
 
 export interface ClaimDetail extends ClaimSummary {
+  version: number;
   claimant_name: string;
   policy_number: string;
   asset: string;
@@ -149,11 +205,21 @@ export interface AnalysisResult {
   human_review_required: true;
 }
 
+export interface AnalysisSummary {
+  id: string;
+  created_by: string;
+  created_at: string;
+  retrieval_status: RetrievalStatus;
+  review_decision: ReviewDecision | null;
+  reviewed_by: string | null;
+}
+
 export interface AnalysisDetail {
   id: string;
   claim_id: string;
   created_by: string;
   created_at: string;
+  is_outdated: boolean;
   result: AnalysisResult;
   metrics: {
     provider: string;

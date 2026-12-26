@@ -37,6 +37,11 @@ def visible_runs(session: Session, claim_ids: list[str], scope: AccessScope) -> 
     return [run for run in runs if {run.claim_id, *run.referenced_claims} <= visible]
 
 
+def is_outdated(run: AnalysisRun, claim: Claim) -> bool:
+    """Whether the claim, its notes or its evidence changed after the analysis."""
+    return claim.updated_at is not None and claim.updated_at > run.created_at
+
+
 def latest_visible_runs(
     session: Session, claim_ids: list[str], scope: AccessScope
 ) -> dict[str, AnalysisRun]:

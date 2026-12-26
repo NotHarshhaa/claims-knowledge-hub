@@ -11,13 +11,17 @@ import {
 import { formatDate, label, REVIEW_LABELS, STATUS_LABELS } from "@/lib/format";
 import type { ClaimSummary } from "@/types/api";
 
+const HALF = "bg-linear-to-t from-emerald from-50% to-transparent to-50%";
+
 /** How far a claim has come. The point fills up as it moves along. */
 function Progress({ claim }: { claim: ClaimSummary }) {
   const [text, fill] = !claim.latest_analysis_status
     ? ["Not analyzed", "bg-transparent"]
-    : !claim.latest_review_decision
-      ? ["Awaiting your review", "bg-linear-to-t from-emerald from-50% to-transparent to-50%"]
-      : [REVIEW_LABELS[claim.latest_review_decision], "bg-emerald"];
+    : claim.latest_analysis_is_outdated
+      ? ["Changed since the analysis", HALF]
+      : !claim.latest_review_decision
+        ? ["Awaiting review", HALF]
+        : [REVIEW_LABELS[claim.latest_review_decision], "bg-emerald"];
   return (
     <span className="inline-flex items-baseline gap-2">
       <span

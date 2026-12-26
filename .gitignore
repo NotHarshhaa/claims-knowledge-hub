@@ -11,6 +11,8 @@ venv/
 .pytest_cache/
 .ruff_cache/
 *.db
+*.db-shm
+*.db-wal
 
 # Your own claims and uploaded evidence
 /data/claims/*

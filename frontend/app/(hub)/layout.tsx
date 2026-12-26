@@ -14,10 +14,10 @@ export default function HubLayout({ children }: { children: React.ReactNode }) {
       <Suspense fallback={<HeaderField />}>
         <SiteHeader />
       </Suspense>
-      <main id="content" className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
+      <main id="content" className="mx-auto max-w-7xl px-4 py-10 sm:px-6 print:max-w-none print:p-0">
         {children}
       </main>
-      <footer className="mx-auto max-w-7xl px-4 pt-6 pb-10 text-xs text-muted-foreground sm:px-6">
+      <footer className="mx-auto max-w-7xl px-4 pt-6 pb-10 text-xs text-muted-foreground sm:px-6 print:hidden">
         This tool supports investigations. Coverage, liability and settlement decisions are made by
         authorized staff.
       </footer>

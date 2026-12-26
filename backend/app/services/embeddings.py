@@ -7,6 +7,7 @@ from zlib import crc32
 
 from app.core.config import get_settings
 from app.retrieval.text import tokenize
+from app.services.llm import gemini_http_options
 
 Vector = list[float]
 
@@ -63,7 +64,7 @@ class GeminiEmbedder:
         self.model = f"{self._name}-{self._dimensions}"
         self._client = genai.Client(
             api_key=settings.gemini_api_key.get_secret_value(),
-            http_options=types.HttpOptions(timeout=settings.llm_timeout_seconds * 1000),
+            http_options=gemini_http_options(types, settings),
         )
 
     def _embed(self, texts: list[str]) -> list[Vector]:

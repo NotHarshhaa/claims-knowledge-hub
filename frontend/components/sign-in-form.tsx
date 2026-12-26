@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState, useEffect } from "react";
-import { signIn } from "@/app/actions";
+import { signIn } from "@/app/account-actions";
 import { FormStatus } from "@/components/form-status";
 import { Button } from "@/components/ui/button";
 import { Field, FieldLabel } from "@/components/ui/field";

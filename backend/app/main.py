@@ -8,9 +8,10 @@ from fastapi import FastAPI
 from fastapi.concurrency import run_in_threadpool
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api import analyses, auth, claims, sources, system
+from app.api import analyses, auth, claims, insights, sources, system, users
 from app.core.config import get_settings
-from app.core.database import create_schema, get_engine, open_session
+from app.core.database import get_engine, open_session, upgrade_schema
+from app.core.http import configure_requests
 from app.core.observability import configure_logging, configure_tracing, get_langfuse
 from app.services.embeddings import get_embedder
 from app.services.seed import seed_claims, seed_users
@@ -20,7 +21,7 @@ logger = logging.getLogger(__name__)
 
 def prepare_database() -> None:
     settings = get_settings()
-    create_schema(get_engine())
+    upgrade_schema(get_engine())
     if settings.seed_demo_data:
         with open_session() as session:
             seed_users(session, settings)
@@ -43,19 +44,20 @@ def create_app() -> FastAPI:
         title="Claims Knowledge Hub",
         description="Finds and compares resolved insurance claims to support claims adjusters. "
         "It does not make coverage, liability or settlement decisions.",
-        version="0.1.0",
+        version="0.2.0",
         lifespan=lifespan,
     )
     if settings.cors_origins:
         app.add_middleware(
             CORSMiddleware,
             allow_origins=settings.cors_origins,
-            allow_methods=["GET", "POST"],
+            allow_methods=["GET", "POST", "PUT"],
             allow_headers=["Authorization", "Content-Type"],
         )
-    for router in (auth.router, claims.router, analyses.router, sources.router, system.router):
-        app.include_router(router, prefix="/api/v1")
+    for module in (auth, users, claims, analyses, sources, insights, system):
+        app.include_router(module.router, prefix="/api/v1")
     app.include_router(system.health_router)
+    configure_requests(app, settings.max_upload_mb)
     configure_tracing(app)
     return app
 

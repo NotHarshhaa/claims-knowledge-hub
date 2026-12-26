@@ -1,7 +1,7 @@
 """Claim vocabulary and data shapes shared by the API and the workflow."""
 
 import re
-from datetime import date
+from datetime import date, datetime, timedelta
 from enum import StrEnum
 from typing import Annotated
 
@@ -121,6 +121,17 @@ class SourceType(StrEnum):
     EVIDENCE = "evidence"
 
 
+def exclusion_code(text: str) -> str:
+    return "_".join(re.findall(r"[a-z0-9]+", text.lower()))[:64]
+
+
+def not_in_future(value: date | None) -> date | None:
+    # A day of slack, because the user can be in a timezone that is ahead of the server.
+    if value and value > date.today() + timedelta(days=1):
+        raise ValueError("The date cannot be in the future.")
+    return value
+
+
 class ClaimAttributes(BaseModel):
     """The structured form of a claim used for matching."""
 
@@ -138,8 +149,7 @@ class ClaimAttributes(BaseModel):
     @classmethod
     def normalize_exclusions(cls, values: list[str]) -> list[str]:
         """Store exclusions as codes, so "Racing use" and "racing_use" compare as equal."""
-        codes = ("_".join(re.findall(r"[a-z0-9]+", value.lower()))[:64] for value in values)
-        return sorted({code for code in codes if code})
+        return sorted({code for value in values if (code := exclusion_code(value))})
 
 
 class SourceRecord(BaseModel):
@@ -199,6 +209,67 @@ class ClaimCreate(ClaimBase):
         return self
 
 
+class ClaimEdit(ClaimCreate):
+    version: int = Field(description="The version that was edited, to notice other changes")
+
+
+class NoteCreate(BaseModel):
+    title: Text255
+    content: LongText
+    dated: date | None = None
+
+    @field_validator("dated")
+    @classmethod
+    def check_dated(cls, value: date | None) -> date | None:
+        return not_in_future(value)
+
+
+class Outcome(StrEnum):
+    PAID = "paid"
+    PAID_PARTIAL = "paid_partial"
+    PAID_WITH_SUBROGATION = "paid_with_subrogation"
+    DENIED = "denied"
+    WITHDRAWN = "withdrawn"
+
+
+class SettledLiability(StrEnum):
+    INSURED = "insured_at_fault"
+    THIRD_PARTY = "third_party_at_fault"
+    SHARED = "shared_fault"
+    NOT_APPLICABLE = "not_applicable"
+
+
+class StepRecord(InvestigationStep):
+    finding: LongText
+
+
+class ResolutionCreate(BaseModel):
+    """The decision that authorized staff made, recorded so later claims can learn from it."""
+
+    outcome: Outcome
+    summary: LongText
+    liability_context: SettledLiability
+    liability_finding: Text255
+    applied_exclusion: str | None = None
+    settlement_amount: Annotated[float, Field(ge=0, le=1e12)] | None = None
+    resolved_date: date
+    investigation_steps: list[StepRecord] = Field(default_factory=list, max_length=10)
+
+    @field_validator("resolved_date")
+    @classmethod
+    def check_resolved_date(cls, value: date) -> date:
+        return not_in_future(value)
+
+    @field_validator("applied_exclusion")
+    @classmethod
+    def normalize_exclusion(cls, value: str | None) -> str | None:
+        return exclusion_code(value or "") or None
+
+
+class ReopenCreate(BaseModel):
+    reason: LongText
+
+
 class ClaimRecord(ClaimBase):
     """A claim with everything the workflow needs, independent of the database."""
 
@@ -223,6 +294,10 @@ class SourceSummary(BaseModel):
     evidence_type: EvidenceType | None
     title: str
     dated: date | None
+    added_by: str | None = None
+    added_at: datetime | None = None
+    withdrawn_by: str | None = None
+    withdrawn_at: datetime | None = None
 
 
 class ClaimSummary(BaseModel):
@@ -239,10 +314,31 @@ class ClaimSummary(BaseModel):
     outcome: str | None = None
     latest_analysis_id: str | None = None
     latest_analysis_status: str | None = None
+    latest_analysis_is_outdated: bool = False
     latest_review_decision: str | None = None
 
 
+class ClaimPage(BaseModel):
+    items: list[ClaimSummary]
+    total: int
+
+
+class ImportProblem(BaseModel):
+    claim: str
+    message: str
+
+
+class ImportReport(BaseModel):
+    """Nothing is saved when there are problems, or when it was only a check."""
+
+    saved: bool
+    added: list[str]
+    skipped: list[str] = Field(description="Claims that are already in the database")
+    problems: list[ImportProblem]
+
+
 class ClaimDetail(ClaimSummary):
+    version: int
     claimant_name: str
     policy_number: str
     asset: str
@@ -258,3 +354,4 @@ class SourceDetail(SourceSummary):
     claim_title: str
     content: str
     has_file: bool
+    can_withdraw: bool

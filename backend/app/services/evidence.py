@@ -8,10 +8,9 @@ from enum import StrEnum
 
 from pydantic import BaseModel
 from pypdf import PdfReader
-from pypdf.errors import PyPdfError
 
 from app.schemas.claims import VehicleUse
-from app.services.llm import LLMClient, LLMError, LLMUsage
+from app.services.llm import Image, LLMClient, LLMError, LLMUsage
 from app.services.masking import mask_sensitive
 
 MAX_TEXT_LENGTH = 20_000
@@ -50,6 +49,10 @@ class ExtractedFacts(BaseModel):
     vehicle_use: VehicleUse
 
 
+class PhotoDescription(BaseModel):
+    visible_damage: str
+
+
 def read_file(data: bytes, content_type: str) -> str:
     """Check that the file is what it claims to be and return any text in it."""
     if content_type not in ACCEPTED_TYPES:
@@ -65,13 +68,38 @@ def read_file(data: bytes, content_type: str) -> str:
         except UnicodeDecodeError as error:
             raise RejectedFile("Text files must be saved as UTF-8.") from error
     elif content_type == "application/pdf":
-        try:
-            pages = PdfReader(io.BytesIO(data)).pages
-            text = "\n".join(page.extract_text() or "" for page in pages)
-        except (PyPdfError, ValueError, KeyError) as error:
-            raise RejectedFile("The PDF could not be read.") from error
+        text = _read_pdf(data)
     # PostgreSQL text columns cannot hold NUL characters.
     return text.replace("\x00", "").strip()[:MAX_TEXT_LENGTH]
+
+
+def _read_pdf(data: bytes) -> str:
+    text = ""
+    try:
+        for page in PdfReader(io.BytesIO(data)).pages:
+            text += (page.extract_text() or "") + "\n"
+            if len(text) > MAX_TEXT_LENGTH:
+                break  # The rest would be cut off anyway.
+    except Exception as error:  # Damaged files make pypdf raise many kinds of error.
+        raise RejectedFile("The PDF could not be read. It may be damaged or locked.") from error
+    return text
+
+
+def describe_photo(data: bytes, content_type: str, llm: LLMClient, usage: LLMUsage) -> str:
+    """Say what damage a photograph shows, or return nothing if the model cannot."""
+    prompt = (
+        "Describe the damage visible in this photograph from an insurance claim, and where it is. "
+        "Leave out people, faces, number plates and any other personal detail. Do not guess at "
+        "causes, fault or cost. If no damage is visible, say so."
+    )
+    try:
+        answer = llm.generate(
+            "describe_photo", prompt, PhotoDescription, usage, Image(data, content_type)
+        )
+    except LLMError:
+        return ""
+    text = mask_sensitive(answer.visible_damage.strip())
+    return f"What the photograph shows, written by AI: {text}" if text else ""
 
 
 def extract_facts(

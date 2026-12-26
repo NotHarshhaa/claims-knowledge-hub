@@ -5,39 +5,11 @@ from pydantic import ValidationError
 from pypdf import PdfWriter
 
 from app.core.config import Settings
-from app.core.security import LoginThrottle
 from app.models import User
 from app.services.evidence import extract_facts
 from app.services.llm import LLMUsage
 from app.services.storage import LocalStorage
-
-API = "/api/v1"
-NEW_CLAIM = {
-    "title": "Collision at a crossroads",
-    "line_of_business": "auto",
-    "region": "west",
-    "claimant_name": "Test Person (fictional)",
-    "policy_number": "PA-0005555",
-    "asset": "2020 test sedan",
-    "location": "Test St",
-    "incident_date": "2026-12-01",
-    "reported_date": "2026-12-02",
-    "description": "Another car turned left across the insured at an intersection. They collided.",
-    "damage_description": "Front bumper and hood damaged. The car was towed.",
-}
-
-
-@pytest.fixture
-def claim_id(client, sign_in):
-    response = client.post(f"{API}/claims", json=NEW_CLAIM, headers=sign_in("adjuster"))
-    assert response.status_code == 201, response.text
-    return response.json()["claim_id"]
-
-
-def upload(client, headers, claim_id, data, content_type="text/plain", **fields):
-    form = {"title": "Report", "evidence_type": "incident_report", **fields}
-    files = {"file": ("upload.bin", data, content_type)}
-    return client.post(f"{API}/claims/{claim_id}/evidence", data=form, files=files, headers=headers)
+from tests.helpers import API, NEW_CLAIM, upload
 
 
 def test_health(client):
@@ -46,7 +18,19 @@ def test_health(client):
 
 
 @pytest.mark.parametrize(
-    "path", ["/claims", "/claims/NEW-001", "/sources/IN-101", "/audit", "/auth/me", "/analyses/x"]
+    "path",
+    [
+        "/claims",
+        "/claims/NEW-001",
+        "/claims/NEW-001/analyses",
+        "/sources/IN-101",
+        "/audit",
+        "/audit/export",
+        "/auth/me",
+        "/analyses/x",
+        "/insights",
+        "/users",
+    ],
 )
 def test_every_endpoint_needs_a_sign_in(client, path):
     assert client.get(API + path).status_code == 401
@@ -61,17 +45,6 @@ def test_wrong_password_and_unknown_user_look_the_same(client):
     ]
     assert [answer.status_code for answer in answers] == [401, 401]
     assert answers[0].json() == answers[1].json()
-
-
-def test_login_throttle():
-    throttle = LoginThrottle(max_failures=2)
-    throttle.record_failure("a")
-    assert not throttle.is_blocked("a")
-    throttle.record_failure("a")
-    assert throttle.is_blocked("a")
-    assert not throttle.is_blocked("b")
-    throttle.reset("a")
-    assert not throttle.is_blocked("a")
 
 
 def test_deactivated_users_lose_access_at_once(client, sign_in, session):
@@ -91,7 +64,7 @@ def test_restricted_claims_are_hidden_from_adjusters(client, sign_in):
 
     def listed(headers):
         answer = client.get(f"{API}/claims", params={"kind": "historical"}, headers=headers)
-        return {claim["claim_id"] for claim in answer.json()}
+        return {claim["claim_id"] for claim in answer.json()["items"]}
 
     assert listed(supervisor) - listed(adjuster) == {"HC-107"}
     for path in ("claims/HC-107", "sources/IN-107", "sources/IN-107/file"):
@@ -99,7 +72,7 @@ def test_restricted_claims_are_hidden_from_adjusters(client, sign_in):
     assert client.get(f"{API}/claims/HC-107", headers=supervisor).status_code == 200
 
     denied = client.get(f"{API}/audit", params={"denied_only": True}, headers=supervisor).json()
-    assert {"HC-107", "IN-107"} <= {event["resource"] for event in denied}
+    assert {"HC-107", "IN-107"} <= {event["resource"] for event in denied["items"]}
 
 
 def test_personal_details_on_past_claims_are_masked_for_adjusters(client, sign_in):
@@ -222,6 +195,7 @@ def test_storage_refuses_paths_outside_its_folder(tmp_path):
         {"app_env": "production", "jwt_secret": "x" * 40, "seed_demo_data": True},
         {"llm_provider": "gemini"},
         {"reranker": "llm"},
+        {"read_photos": True},
         {"storage_backend": "s3"},
     ],
 )

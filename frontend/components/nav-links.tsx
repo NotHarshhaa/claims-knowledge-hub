@@ -3,12 +3,18 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-export function NavLinks({ links }: { links: { href: string; text: string }[] }) {
+interface NavLink {
+  href: string;
+  text: string;
+  className?: string;
+}
+
+export function NavLinks({ links }: { links: NavLink[] }) {
   const pathname = usePathname();
   return (
     <ul className="flex gap-1">
-      {links.map(({ href, text }) => (
-        <li key={href}>
+      {links.map(({ href, text, className }) => (
+        <li key={href} className={className}>
           <Link
             href={href}
             aria-current={pathname === href ? "page" : undefined}

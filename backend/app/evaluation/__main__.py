@@ -21,13 +21,13 @@ def main() -> int:
     # Set before the settings are read, so the real database is never touched.
     os.environ["DATABASE_URL"] = "sqlite://"
     from app.core.config import get_settings
-    from app.core.database import create_schema, get_engine, open_session
+    from app.core.database import get_engine, open_session, upgrade_schema
     from app.evaluation.runner import load_cases, run_case, summarize
     from app.services.embeddings import get_embedder
     from app.services.seed import seed_claims
 
     data_dir = get_settings().data_dir
-    create_schema(get_engine())
+    upgrade_schema(get_engine())
     with open_session() as session:
         seed_claims(session, data_dir, get_embedder())
         results = [run_case(session, case) for case in load_cases(data_dir)]

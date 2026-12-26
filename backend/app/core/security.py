@@ -1,9 +1,7 @@
-"""Password hashing, access tokens and login throttling."""
+"""Password hashing and access tokens."""
 
-import time
-from collections import defaultdict
+import secrets
 from datetime import UTC, datetime, timedelta
-from threading import Lock
 
 import jwt
 from argon2 import PasswordHasher
@@ -29,62 +27,32 @@ def verify_password(password: str, password_hash: str | None) -> bool:
     return password_hash is not None
 
 
-def create_access_token(email: str) -> tuple[str, int]:
+def generate_password() -> str:
+    """A temporary password. The user has to replace it when they first sign in."""
+    return secrets.token_urlsafe(12)
+
+
+def create_access_token(email: str, session_version: int) -> tuple[str, int]:
     settings = get_settings()
     lifetime = timedelta(minutes=settings.access_token_minutes)
     now = datetime.now(UTC)
     token = jwt.encode(
-        {"sub": email, "iat": now, "exp": now + lifetime},
+        {"sub": email, "ver": session_version, "iat": now, "exp": now + lifetime},
         settings.jwt_secret.get_secret_value(),
         algorithm=ALGORITHM,
     )
     return token, int(lifetime.total_seconds())
 
 
-def read_access_token(token: str) -> str | None:
-    """Return the email in a valid token, or None."""
+def read_access_token(token: str) -> tuple[str, int] | None:
+    """Return the email and session version in a valid token, or None."""
     try:
         payload = jwt.decode(
             token,
             get_settings().jwt_secret.get_secret_value(),
             algorithms=[ALGORITHM],
-            options={"require": ["sub", "exp"]},
+            options={"require": ["sub", "ver", "exp"]},
         )
     except jwt.InvalidTokenError:
         return None
-    return payload["sub"]
-
-
-class LoginThrottle:
-    """Blocks an email after repeated failures. Held in memory, so it is per process."""
-
-    def __init__(self, max_failures: int = 10, window_seconds: int = 300):
-        self.max_failures = max_failures
-        self.window_seconds = window_seconds
-        self._failures: dict[str, list[float]] = defaultdict(list)
-        self._lock = Lock()
-
-    def _recent(self, email: str) -> list[float]:
-        cutoff = time.monotonic() - self.window_seconds
-        recent = [at for at in self._failures.get(email, []) if at > cutoff]
-        if recent:
-            self._failures[email] = recent
-        else:
-            self._failures.pop(email, None)
-        return recent
-
-    def is_blocked(self, email: str) -> bool:
-        with self._lock:
-            return len(self._recent(email)) >= self.max_failures
-
-    def record_failure(self, email: str) -> None:
-        with self._lock:
-            self._recent(email)
-            self._failures[email].append(time.monotonic())
-
-    def reset(self, email: str) -> None:
-        with self._lock:
-            self._failures.pop(email, None)
-
-
-login_throttle = LoginThrottle()
+    return payload["sub"], payload["ver"]

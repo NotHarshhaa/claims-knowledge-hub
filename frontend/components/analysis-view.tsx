@@ -6,7 +6,14 @@ import { RelevancePlot } from "@/components/relevance-plot";
 import { ReviewForm } from "@/components/review-form";
 import { Section } from "@/components/section";
 import { Tag } from "@/components/tag";
-import { formatTime, label, REVIEW_LABELS } from "@/lib/format";
+import {
+  formatCount,
+  formatDuration,
+  formatTime,
+  label,
+  plural,
+  REVIEW_LABELS,
+} from "@/lib/format";
 import type { AnalysisDetail, HistoricalMatch, Recommendation, Statement } from "@/types/api";
 
 const BASIS: Record<Recommendation["basis"], string> = {
@@ -24,8 +31,6 @@ const SCORE_PARTS: Record<string, string> = {
   text: "Wording",
   language_model: "AI judgement",
 };
-
-const count = (total: number, noun: string) => `${total} ${noun}${total === 1 ? "" : "s"}`;
 
 export function AnalysisView({ analysis }: { analysis: AnalysisDetail }) {
   const { result, metrics } = analysis;
@@ -54,7 +59,7 @@ export function AnalysisView({ analysis }: { analysis: AnalysisDetail }) {
       <Section
         title="Suggested next steps"
         note="Suggestions only. You decide what to follow up."
-        mark={count(result.recommendations.length, "step")}
+        mark={plural(result.recommendations.length, "step")}
       >
         {result.recommendations.length === 0 ? (
           <p className="text-sm text-muted-foreground">No further steps to suggest.</p>
@@ -81,7 +86,7 @@ export function AnalysisView({ analysis }: { analysis: AnalysisDetail }) {
         <Section
           title="Conflicting evidence"
           note="Open the sources and decide which to rely on."
-          mark={count(result.contradictions.length, "conflict")}
+          mark={plural(result.contradictions.length, "conflict")}
         >
           <ul className="divide-y-[0.5px] divide-bone/25 rounded-lg bg-charcoal text-bone">
             {result.contradictions.map((conflict) => (
@@ -110,7 +115,7 @@ export function AnalysisView({ analysis }: { analysis: AnalysisDetail }) {
           <Section
             title="Side by side"
             note="Outcomes are shown as history. They do not predict this claim."
-            mark={count(result.historical_matches.length, "past claim")}
+            mark={plural(result.historical_matches.length, "past claim")}
           >
             <ComparisonSheet result={result} claimIds={claimIds} />
           </Section>
@@ -172,6 +177,12 @@ export function AnalysisView({ analysis }: { analysis: AnalysisDetail }) {
           decision={analysis.review_decision}
           notes={analysis.review_notes}
         />
+        <p className="mt-6 text-xs text-muted-foreground">
+          Took {formatDuration(metrics.latency_ms)}. {plural(metrics.statements_checked, "statement")}{" "}
+          checked against their sources, {formatCount(metrics.statements_removed)} dropped.
+          {metrics.llm_calls > 0 &&
+            ` ${plural(metrics.llm_calls, "AI call")}, ${plural(metrics.input_tokens + metrics.output_tokens, "token")}.`}
+        </p>
       </Section>
     </div>
   );

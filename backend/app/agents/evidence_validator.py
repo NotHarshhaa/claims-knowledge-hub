@@ -69,21 +69,62 @@ def _show(fact: str, value: str) -> str:
     return f"{day.day} {day:%b %Y}"
 
 
+_REFERENCE = re.compile(r"\b[A-Z]{2,4}-[A-Z0-9]+(?:-[A-Z0-9]+)*\b")
+_THOUSANDS = re.compile(r"(?<=\d),(?=\d{3})")
+
+
 def makes_decision(text: str) -> bool:
     return bool(_DECISION.search(text))
 
 
-def check_statements(statements: list[Statement], allowed: set[str]) -> tuple[list[Statement], int]:
+def citable_text(*claims: ClaimRecord) -> dict[str, str]:
+    """Everything that may be cited, and what each source says."""
+    texts = {}
+    for claim in claims:
+        texts[claim.claim_id] = claim.model_dump_json(exclude={"sources"})
+        for source in claim.sources:
+            texts[source.ref] = source.model_dump_json()
+    return texts
+
+
+def _numbers(text: str) -> set[int]:
+    return {int(digits) for digits in re.findall(r"\d+", _THOUSANDS.sub("", text))}
+
+
+def invents_details(text: str, citations: list[str], evidence: dict[str, str]) -> bool:
+    """Whether the text names a record, date or amount that its sources do not contain.
+
+    Those are the mistakes a language model makes most easily and people check least.
+    """
+    if any(ref not in evidence for ref in _REFERENCE.findall(text)):
+        return True
+    cited = " ".join(evidence[ref] for ref in citations)
+    return not _numbers(_REFERENCE.sub("", text)) <= _numbers(cited)
+
+
+def is_supported(text: str, citations: list[str], evidence: dict[str, str]) -> bool:
+    """Check a sentence written by the language model against the sources it cites."""
+    return (
+        bool(citations)
+        and not makes_decision(text)
+        and not invents_details(text, citations, evidence)
+    )
+
+
+def check_statements(
+    statements: list[Statement], evidence: dict[str, str]
+) -> tuple[list[Statement], int]:
     """Drop citations that do not exist, then drop statements left with no support.
 
-    This proves that a cited source exists and belongs to the claims being compared. It
-    does not prove that the source says what the statement says, so an adjuster still
+    This cannot prove that a source means what the statement says, so an adjuster still
     needs to open it.
     """
     kept = []
     for statement in statements:
-        citations = [ref for ref in dict.fromkeys(statement.citations) if ref in allowed]
-        if not citations or (statement.origin == "llm" and makes_decision(statement.text)):
+        citations = [ref for ref in dict.fromkeys(statement.citations) if ref in evidence]
+        if not citations:
+            continue
+        if statement.origin == "llm" and not is_supported(statement.text, citations, evidence):
             continue
         kept.append(statement.model_copy(update={"citations": citations}))
     return kept, len(statements) - len(kept)
@@ -93,10 +134,10 @@ def validate_match(
     match: HistoricalMatch, new: ClaimRecord, old: ClaimRecord
 ) -> tuple[HistoricalMatch, int, int]:
     """Return the match with supported statements only, plus counts checked and removed."""
-    allowed = new.citations | old.citations
+    evidence = citable_text(new, old)
     checked = len(match.similarities) + len(match.differences)
-    match.similarities, removed_similar = check_statements(match.similarities, allowed)
-    match.differences, removed_different = check_statements(match.differences, allowed)
+    match.similarities, removed_similar = check_statements(match.similarities, evidence)
+    match.differences, removed_different = check_statements(match.differences, evidence)
     return finalize_match(match), checked, removed_similar + removed_different
 
 

@@ -1,6 +1,7 @@
 import { ClaimTimeline } from "@/components/claim-timeline";
 import { SourceList } from "@/components/source-list";
 import { EvidenceForm } from "@/components/evidence-form";
+import { NoteForm } from "@/components/note-form";
 import { label } from "@/lib/format";
 import type { AnalysisResult, ClaimAttributes, ClaimDetail } from "@/types/api";
 
@@ -15,7 +16,15 @@ const ATTRIBUTES: [keyof ClaimAttributes, string][] = [
 ];
 
 /** The claim file: what happened, how it was classified, and its documents. */
-export function ClaimFacts({ claim, analysis }: { claim: ClaimDetail; analysis?: AnalysisResult }) {
+export function ClaimFacts({
+  claim,
+  analysis,
+  children,
+}: {
+  claim: ClaimDetail;
+  analysis?: AnalysisResult;
+  children?: React.ReactNode;
+}) {
   const attributes = analysis?.attributes ?? claim.attributes;
   const exclusions = attributes.policy_exclusions.map(label).join(", ");
   return (
@@ -52,14 +61,16 @@ export function ClaimFacts({ claim, analysis }: { claim: ClaimDetail; analysis?:
         </dl>
       </section>
       <section>
-        <h2 className="text-base font-semibold">Documents</h2>
+        <h2 className="text-base font-semibold">Notes and documents</h2>
         <SourceList sources={claim.sources} />
         {claim.kind === "new" && (
-          <div className="mt-3">
+          <div className="mt-3 flex flex-col gap-2">
+            <NoteForm claimId={claim.claim_id} />
             <EvidenceForm claimId={claim.claim_id} />
           </div>
         )}
       </section>
+      {children}
     </div>
   );
 }

@@ -80,7 +80,18 @@ export function EvidenceForm({ claimId }: { claimId: string }) {
             maxLength={4000}
             defaultValue={state.values?.description}
           />
-          <FieldDescription>Describe photographs here. Their contents are not read.</FieldDescription>
+          <FieldDescription>
+            Describe photographs here, so they can be compared with the rest of the file.
+          </FieldDescription>
+        </Field>
+        <Field>
+          <FieldLabel htmlFor="evidence-dated">Date of the document (optional)</FieldLabel>
+          <Input
+            id="evidence-dated"
+            name="dated"
+            type="date"
+            defaultValue={state.values?.dated}
+          />
         </Field>
         <FormStatus error={state.error} success={state.success} />
         <Button type="submit" variant="outline" disabled={isPending} className="self-start">

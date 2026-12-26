@@ -22,6 +22,7 @@ class Settings(BaseSettings):
 
     app_env: Literal["development", "production"] = "development"
     log_level: str = "INFO"
+    log_format: Literal["text", "json"] = "text"
     cors_origins: list[str] = []
 
     # Data
@@ -39,6 +40,8 @@ class Settings(BaseSettings):
     gemini_api_key: SecretStr | None = None
     gemini_model: str = "gemini-3.8-flash"
     llm_timeout_seconds: int = 60
+    # Photographs cannot be masked like text, so sending them is a separate choice.
+    read_photos: bool = False
     llm_input_cost_per_million: float = 0.0
     llm_output_cost_per_million: float = 0.0
 
@@ -63,6 +66,9 @@ class Settings(BaseSettings):
     s3_access_key_id: SecretStr | None = None
     s3_secret_access_key: SecretStr | None = None
     max_upload_mb: int = Field(default=10, ge=1)
+    # A ClamAV server that checks uploads for malware. Off until this is set.
+    clamav_host: str | None = None
+    clamav_port: int = 3310
 
     # Observability. Both stay off until these are set.
     otel_exporter_otlp_endpoint: str | None = None
@@ -83,6 +89,8 @@ class Settings(BaseSettings):
             )
         if self.reranker == "llm" and self.llm_provider == "offline":
             raise ValueError("RERANKER=llm needs LLM_PROVIDER=gemini.")
+        if self.read_photos and self.llm_provider == "offline":
+            raise ValueError("READ_PHOTOS=true needs LLM_PROVIDER=gemini.")
         if self.storage_backend == "s3" and not self.s3_bucket:
             raise ValueError("S3_BUCKET is required when STORAGE_BACKEND is 's3'.")
         if self.relevance_weak >= self.relevance_strong:

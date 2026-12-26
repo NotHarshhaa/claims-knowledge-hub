@@ -17,7 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "backend"))
 from sqlalchemy import select  # noqa: E402
 
 from app.core.config import get_settings  # noqa: E402
-from app.core.database import create_schema, get_engine, open_session  # noqa: E402
+from app.core.database import get_engine, open_session, upgrade_schema  # noqa: E402
 from app.models import Claim  # noqa: E402
 from app.services.claims import import_claims, index_claims  # noqa: E402
 from app.services.embeddings import get_embedder  # noqa: E402
@@ -34,7 +34,7 @@ def main() -> None:
     args = parser.parse_args()
 
     settings, embedder = get_settings(), get_embedder()
-    create_schema(get_engine())
+    upgrade_schema(get_engine())
     with open_session() as session:
         if args.reindex:
             claims = session.scalars(select(Claim).where(Claim.kind == "historical")).all()

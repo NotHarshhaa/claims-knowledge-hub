@@ -24,13 +24,20 @@ os.environ |= {
 
 import pytest  # noqa: E402
 from fastapi.testclient import TestClient  # noqa: E402
-from sqlalchemy import make_url  # noqa: E402
+from sqlalchemy import make_url, text  # noqa: E402
 
 from app.core.config import get_settings  # noqa: E402
 from app.core.database import Base, get_engine, open_session  # noqa: E402
 from app.main import app  # noqa: E402
 from app.schemas.claims import ClaimRecord  # noqa: E402
 from app.services.seed import read_claims  # noqa: E402
+from tests.helpers import API, NEW_CLAIM  # noqa: E402
+
+
+def clear_database(engine) -> None:
+    Base.metadata.drop_all(engine)
+    with engine.begin() as connection:
+        connection.execute(text("DROP TABLE IF EXISTS alembic_version"))
 
 
 @pytest.fixture(scope="session")
@@ -38,7 +45,7 @@ def client():
     name = make_url(get_settings().sqlalchemy_url).database or ""
     if name and "test" not in name:
         pytest.exit(f"Refusing to clear database '{name}': its name does not contain 'test'.")
-    Base.metadata.drop_all(get_engine())
+    clear_database(get_engine())
     with TestClient(app) as test_client:
         yield test_client
 
@@ -69,6 +76,12 @@ def sign_in(client):
 @pytest.fixture(scope="session")
 def claims() -> dict[str, ClaimRecord]:
     folder = get_settings().data_dir / "synthetic"
-    records = read_claims(folder / "historical_claims.json")
-    records += read_claims(folder / "new_claims.json")
-    return {record.claim_id: record for record in records}
+    items = read_claims(folder / "historical_claims.json") + read_claims(folder / "new_claims.json")
+    return {item["claim_id"]: ClaimRecord.model_validate(item) for item in items}
+
+
+@pytest.fixture
+def claim_id(client, sign_in):
+    response = client.post(f"{API}/claims", json=NEW_CLAIM, headers=sign_in("adjuster"))
+    assert response.status_code == 201, response.text
+    return response.json()["claim_id"]

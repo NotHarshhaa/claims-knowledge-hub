@@ -11,7 +11,7 @@ from app.core.config import Settings
 from app.core.security import hash_password
 from app.models import User
 from app.schemas.auth import Role
-from app.schemas.claims import ClaimRecord, Region
+from app.schemas.claims import Region
 from app.services.claims import import_claims
 from app.services.embeddings import Embedder
 
@@ -24,9 +24,8 @@ DEMO_USERS = [
 ]
 
 
-def read_claims(path: Path) -> list[ClaimRecord]:
-    data = json.loads(path.read_text(encoding="utf-8"))
-    return [ClaimRecord.model_validate(item) for item in data["claims"]]
+def read_claims(path: Path) -> list[dict]:
+    return json.loads(path.read_text(encoding="utf-8"))["claims"]
 
 
 def seed_claims(session: Session, data_dir: Path, embedder: Embedder) -> list[str]:

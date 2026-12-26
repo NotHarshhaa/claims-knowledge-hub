@@ -12,6 +12,7 @@ import {
   SheetTitle,
 } from "@/components/ui/sheet";
 import { Skeleton } from "@/components/ui/skeleton";
+import { WithdrawForm } from "@/components/withdraw-form";
 import { SourcePanelContext } from "@/hooks/use-source-panel";
 import { useSource } from "@/hooks/use-source";
 import { formatDate, label } from "@/lib/format";
@@ -69,6 +70,12 @@ function SourceView({
                   <dd>{formatDate(source.dated)}</dd>
                 </>
               )}
+              {source.added_by && (
+                <>
+                  <dt className="text-muted-foreground">Added by</dt>
+                  <dd className="wrap-anywhere">{source.added_by}</dd>
+                </>
+              )}
               <dt className="text-muted-foreground">Claim</dt>
               <dd>
                 <Link
@@ -80,6 +87,12 @@ function SourceView({
                 </Link>
               </dd>
             </dl>
+            {source.withdrawn_at && (
+              <p className="rounded-lg border-[0.5px] border-ember bg-caution-soft px-3 py-2 text-caution">
+                Withdrawn on {formatDate(source.withdrawn_at)} by {source.withdrawn_by}. New analyses
+                leave it out.
+              </p>
+            )}
             <p className="border-t border-dotted border-pine pt-5 text-base whitespace-pre-wrap">
               {source.content || "This file has no text to show. Download it to view it."}
             </p>
@@ -92,6 +105,7 @@ function SourceView({
                 Download file
               </a>
             )}
+            {source.can_withdraw && <WithdrawForm sourceRef={source.ref} />}
           </>
         )}
       </div>

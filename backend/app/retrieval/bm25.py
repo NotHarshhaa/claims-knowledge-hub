@@ -2,15 +2,22 @@
 
 import math
 from collections import Counter
+from functools import lru_cache
 
 from app.retrieval.text import tokenize
+
+
+@lru_cache(maxsize=50_000)
+def _term_counts(document: str) -> Counter[str]:
+    """Reading the words is the slow part, and a passage's words never change."""
+    return Counter(tokenize(document))
 
 
 class BM25Index:
     def __init__(self, documents: list[str], k1: float = 1.5, b: float = 0.75):
         self.k1 = k1
         self.b = b
-        self._term_counts = [Counter(tokenize(document)) for document in documents]
+        self._term_counts = [_term_counts(document) for document in documents]
         self._lengths = [sum(counts.values()) for counts in self._term_counts]
         self._average_length = sum(self._lengths) / len(documents) if documents else 0.0
         self._document_frequency = Counter(term for counts in self._term_counts for term in counts)

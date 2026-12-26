@@ -22,7 +22,12 @@ Claims Knowledge Hub helps claims adjusters learn from past cases while they inv
 - **Conflicting evidence:** shows where sources disagree and leaves the choice to the adjuster.
 - **Next steps:** suggests what to investigate, based on past claims and gaps in the file.
 - **Honest gaps:** says so when there is no comparable claim or the evidence is incomplete.
-- **Access control:** limits claims by role and region, masks personal data and keeps an audit log.
+- **The whole claim:** create and edit claims, add notes and documents, and withdraw what was added by mistake. Earlier analyses are kept, and the app says when one is out of date.
+- **Learning from outcomes:** a supervisor records how a claim ended, and new claims are then compared with it.
+- **Reports:** print an analysis or save it as a PDF.
+- **Insights:** shows workload, analysis results, review decisions, speed and AI cost.
+- **Access control:** limits claims by role and region, masks personal data, and keeps an audit log you can search and download.
+- **Administration:** manage accounts and import claims from a JSON file in the dashboard.
 
 ## 🧠 How It Works
 
@@ -129,7 +134,7 @@ python -m app.evaluation
 
 ## 📚 Documentation
 
-- [Architecture](docs/architecture/README.md): workflow, retrieval, data and known limits
+- [Architecture](docs/architecture/README.md): workflow, retrieval, data, operations and known limits
 - [API](docs/api/README.md): endpoints and the analysis result
 - [Security](docs/security/README.md): roles, personal data and a checklist before production
 - [Evaluation](docs/evaluation/README.md): what is measured, and the results

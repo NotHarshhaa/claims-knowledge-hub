@@ -143,11 +143,21 @@ class ReviewCreate(BaseModel):
     notes: str = Field(default="", max_length=4000)
 
 
+class AnalysisSummary(BaseModel):
+    id: str
+    created_by: str
+    created_at: datetime
+    retrieval_status: RetrievalStatus
+    review_decision: ReviewDecision | None
+    reviewed_by: str | None
+
+
 class AnalysisDetail(BaseModel):
     id: str
     claim_id: str
     created_by: str
     created_at: datetime
+    is_outdated: bool = Field(description="The claim or its documents changed after this analysis")
     result: AnalysisResult
     metrics: AnalysisMetrics
     review_decision: ReviewDecision | None

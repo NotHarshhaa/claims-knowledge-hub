@@ -9,6 +9,8 @@
 **/node_modules
 **/.next
 **/*.db
+**/*.db-shm
+**/*.db-wal
 data/claims/*
 data/evidence/*
 !data/evidence/README.md

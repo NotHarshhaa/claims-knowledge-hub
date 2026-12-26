@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from pydantic import BaseModel
 
 from app.agents.comparison_agent import render_for_prompt
-from app.agents.evidence_validator import FACT_LABELS, makes_decision
+from app.agents.evidence_validator import FACT_LABELS, citable_text, is_supported
 from app.agents.wording import label, with_article
 from app.schemas.analysis import Contradiction, HistoricalMatch, InformationGap, Recommendation
 from app.schemas.claims import ClaimAttributes, ClaimRecord, EvidenceType, VehicleUse
@@ -187,12 +187,12 @@ def add_llm_steps(
         ]
     )
     answer = llm.generate("plan_investigation", prompt, ExtraSteps, usage)
-    allowed = new.citations.union(*(claim.citations for claim in matched_claims))
+    evidence = citable_text(new, *matched_claims)
     kept = []
     proposed = answer.steps[:3]
     for number, step in enumerate(proposed, start=1):
-        citations = [ref for ref in dict.fromkeys(step.citations) if ref in allowed]
-        if not citations or makes_decision(f"{step.action} {step.rationale}"):
+        citations = [ref for ref in dict.fromkeys(step.citations) if ref in evidence]
+        if not is_supported(f"{step.action} {step.rationale}", citations, evidence):
             continue
         kept.append(
             Recommendation(
