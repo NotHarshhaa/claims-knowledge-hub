@@ -21,16 +21,16 @@ export function ClaimFacts({ claim, analysis }: { claim: ClaimDetail; analysis?:
   return (
     <div className="flex flex-col divide-y-[0.5px] rounded-lg border-[0.5px] bg-card px-5 *:py-5">
       <section>
-        <h2 className="text-base font-medium">What happened</h2>
+        <h2 className="text-base font-semibold">What happened</h2>
         <p className="mt-2">{claim.description}</p>
         <p className="mt-2">{claim.damage_description}</p>
       </section>
       <section>
-        <h2 className="mb-3 text-base font-medium">Timeline</h2>
+        <h2 className="mb-3 text-base font-semibold">Timeline</h2>
         <ClaimTimeline claim={claim} />
       </section>
       <section>
-        <h2 className="text-base font-medium">Claim details</h2>
+        <h2 className="text-base font-semibold">Claim details</h2>
         <dl className="mt-2 grid grid-cols-[7rem_1fr] gap-x-3 gap-y-1.5">
           <Fact name="Claimant" value={claim.claimant_name} />
           <Fact name="Policy" value={claim.policy_number} mono />
@@ -52,7 +52,7 @@ export function ClaimFacts({ claim, analysis }: { claim: ClaimDetail; analysis?:
         </dl>
       </section>
       <section>
-        <h2 className="text-base font-medium">Documents</h2>
+        <h2 className="text-base font-semibold">Documents</h2>
         <SourceList sources={claim.sources} />
         {claim.kind === "new" && (
           <div className="mt-3">

@@ -20,7 +20,7 @@ export function SourceList({ sources }: { sources: SourceSummary[] }) {
           >
             <span className="block font-medium text-link">{source.title}</span>
             <span className="text-muted-foreground">
-              <span className="font-mono text-xs">{source.ref}</span>{" "}
+              <span className="ref-code">{source.ref}</span>{" "}
               {label(source.evidence_type ?? source.source_type)}
             </span>
           </button>

@@ -16,7 +16,7 @@ export default function ErrorPage({ reset }: { reset: () => void }) {
 
   return (
     <div role="alert" className="max-w-prose">
-      <h1 className="text-3xl font-medium">This page could not be loaded</h1>
+      <h1 className="text-3xl font-semibold">This page could not be loaded</h1>
       <p className="mt-3 text-base">
         The claims service may be unavailable. Your saved work is not affected.
       </p>

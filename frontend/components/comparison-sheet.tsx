@@ -53,13 +53,13 @@ export function ComparisonSheet({
         <thead>
           <tr className="border-b-[0.5px] align-bottom">
             <th scope="col" className="min-w-44 border-r-[0.5px] bg-muted px-4 py-3 sm:sticky sm:left-0 sm:z-10">
-              <span className="axis-label block">{result.claim_id}</span>
+              <span className="ref-code block">{result.claim_id}</span>
               <span className="mt-1.5 block font-medium">This claim</span>
             </th>
             {matches.map((match) => (
               <th key={match.claim_id} scope="col" className="min-w-48 px-4 py-3 font-normal">
                 <span className="flex flex-wrap items-center gap-2">
-                  <span className="axis-label">{match.claim_id}</span>
+                  <span className="ref-code">{match.claim_id}</span>
                   <Tag tone={COMPARABILITY_TONES[match.comparability]}>
                     {COMPARABILITY_LABELS[match.comparability]}
                   </Tag>

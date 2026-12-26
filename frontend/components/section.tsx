@@ -15,7 +15,7 @@ export function Section({
     <section>
       <AxisRule />
       <div className="mt-4 flex flex-wrap items-baseline justify-between gap-x-4">
-        <h2 className="text-xl font-medium">{title}</h2>
+        <h2 className="text-xl font-semibold">{title}</h2>
         {mark && <p className="axis-label bracketed">{mark}</p>}
       </div>
       {note && <p className="mt-0.5 text-muted-foreground">{note}</p>}

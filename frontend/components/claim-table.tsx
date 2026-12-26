@@ -54,7 +54,7 @@ export function ClaimTable({ claims, kind }: { claims: ClaimSummary[]; kind: "ne
                   {claim.title}
                 </Link>
                 <div className="mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-muted-foreground">
-                  <span className="font-mono text-xs">{claim.claim_id}</span>
+                  <span className="ref-code">{claim.claim_id}</span>
                   <span>{claim.location}</span>
                   {claim.sensitivity === "restricted" && <Tag tone="caution">Restricted</Tag>}
                 </div>
@@ -62,7 +62,7 @@ export function ClaimTable({ claims, kind }: { claims: ClaimSummary[]; kind: "ne
               <TableCell className="hidden md:table-cell">
                 {label(claim.line_of_business)}
               </TableCell>
-              <TableCell className="hidden tabular-nums sm:table-cell">
+              <TableCell className="hidden sm:table-cell">
                 {formatDate(claim.incident_date)}
               </TableCell>
               {isOpen && (

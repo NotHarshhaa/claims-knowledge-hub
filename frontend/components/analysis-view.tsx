@@ -63,7 +63,7 @@ export function AnalysisView({ analysis }: { analysis: AnalysisDetail }) {
             {result.recommendations.map((step) => (
               <li key={step.code} className="px-5 py-4">
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                  <h3 className="text-base font-medium">{step.action}</h3>
+                  <h3 className="text-base font-semibold">{step.action}</h3>
                   {step.priority === "high" && <Tag tone="caution">Do first</Tag>}
                 </div>
                 <p className="mt-1 max-w-prose text-sm">{step.rationale}</p>
@@ -150,7 +150,7 @@ export function AnalysisView({ analysis }: { analysis: AnalysisDetail }) {
                   href={`/claims/${candidate.claim_id}`}
                   className="text-link decoration-dotted underline-offset-4 hover:underline"
                 >
-                  <span className="font-mono text-xs">{candidate.claim_id}</span> {candidate.title}
+                  <span className="ref-code">{candidate.claim_id}</span> {candidate.title}
                 </Link>
                 <span className="text-muted-foreground">
                   {" "}
@@ -180,7 +180,7 @@ export function AnalysisView({ analysis }: { analysis: AnalysisDetail }) {
 function MatchDetail({ match, claimIds }: { match: HistoricalMatch; claimIds: string[] }) {
   return (
     <article className="rounded-lg border-[0.5px] bg-card p-5">
-      <h3 className="text-base font-medium">
+      <h3 className="text-base font-semibold">
         <span className="font-mono text-sm">{match.claim_id}</span> {match.title}
       </h3>
       <div className="mt-4 grid gap-x-8 gap-y-5 md:grid-cols-2">

@@ -56,29 +56,56 @@ Every step works with built-in rules. With a Gemini API key, a language model ad
 
 ## 🏁 Getting Started
 
-### With Docker
+Get the code first:
 
 ```bash
 git clone https://github.com/NotHarshhaa/claims-knowledge-hub.git
 cd claims-knowledge-hub
+```
+
+Then start it one of the ways below, open <http://localhost:3000>, and sign in as `adjuster@example.test`, `supervisor@example.test` or `admin@example.test`. The password is `DEMO_USER_PASSWORD` in your `.env` file. Open claim **NEW-001** and run the analysis.
+
+The demo claims are fictional. No API key is needed. To use Gemini, set `LLM_PROVIDER=gemini` and `GEMINI_API_KEY` in `.env`.
+
+### With one script
+
+You need Python 3.11+ and Node.js 20.9+. Docker and PostgreSQL are not needed.
+
+On Windows, double-click `start.cmd` or run:
+
+```powershell
+.\start.cmd
+```
+
+On macOS or Linux:
+
+```bash
+python3 start.py
+```
+
+The first run creates `.env`, installs the packages and takes a few minutes. The browser opens when the app is ready, and Ctrl+C stops it. If a port is taken, the script uses the next free one and prints the address.
+
+Data is kept in `backend/claims.db`, a SQLite file, unless you change `DATABASE_URL` in `.env`.
+
+### With Docker
+
+```bash
 cp .env.example .env
 docker compose up --build
 ```
 
-Open <http://localhost:3000> and sign in as `adjuster@example.test`, `supervisor@example.test` or `admin@example.test`. The password is `DEMO_USER_PASSWORD` in your `.env` file. Open claim **NEW-001** and run the analysis.
+This runs PostgreSQL with pgvector as well. Its data is separate from the script's.
 
-The demo claims are fictional. No API key is needed. To use Gemini, set `LLM_PROVIDER=gemini` and `GEMINI_API_KEY` in `.env`.
+### By hand
 
-### Without Docker
-
-You need Python 3.11+, Node.js 20.9+ and PostgreSQL with pgvector. `docker compose up -d db` starts a suitable database, or set `DATABASE_URL=sqlite:///./claims.db` in `.env` to run without one.
+`docker compose up -d db` starts a suitable PostgreSQL, or set `DATABASE_URL=sqlite:///./claims.db` in `.env` to run without one.
 
 Copy `.env.example` to `.env`, then start the backend:
 
 ```bash
 cd backend
-python -m venv venv
-source venv/bin/activate   # Windows: venv\Scripts\activate
+python -m venv .venv
+source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 uvicorn app.main:app --reload
 ```

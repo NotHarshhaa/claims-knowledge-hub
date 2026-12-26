@@ -3,7 +3,6 @@
 import os
 import secrets
 import tempfile
-from pathlib import Path
 
 PASSWORD = secrets.token_urlsafe(12)
 _storage = tempfile.TemporaryDirectory()
@@ -16,6 +15,7 @@ os.environ |= {
     "EMBEDDING_PROVIDER": "offline",
     "RERANKER": "structured",
     "STORAGE_BACKEND": "local",
+    "EVIDENCE_DIR": _storage.name,
     "SEED_DEMO_DATA": "true",
     "DEMO_USER_PASSWORD": PASSWORD,
     "OTEL_EXPORTER_OTLP_ENDPOINT": "",
@@ -30,10 +30,7 @@ from app.core.config import get_settings  # noqa: E402
 from app.core.database import Base, get_engine, open_session  # noqa: E402
 from app.main import app  # noqa: E402
 from app.schemas.claims import ClaimRecord  # noqa: E402
-from app.services import storage  # noqa: E402
 from app.services.seed import read_claims  # noqa: E402
-
-storage.get_storage = lambda: storage.LocalStorage(Path(_storage.name))
 
 
 @pytest.fixture(scope="session")

@@ -12,7 +12,7 @@ export async function SiteHeader() {
   ];
   return (
     <HeaderField>
-      <Link href="/" className="font-stamp flex h-10 items-center text-sm tracking-[0.05em] uppercase">
+      <Link href="/" className="flex h-10 items-center font-medium tracking-[0.05em] uppercase">
         Claims Knowledge Hub
       </Link>
       <nav aria-label="Main" className="order-3 -mx-1 w-full overflow-x-auto lg:order-none lg:w-auto">

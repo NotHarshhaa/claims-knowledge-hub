@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useSourcePanel } from "@/hooks/use-source-panel";
 
 const chip =
-  "axis-label inline-flex min-h-6 cursor-pointer items-center rounded-sm px-0.5 text-link before:content-['['/''] after:content-[']'/''] hover:bg-moss/35 focus-visible:outline-2";
+  "ref-code inline-flex min-h-6 cursor-pointer items-center rounded-sm px-0.5 text-link before:content-['['/''] after:content-[']'/''] hover:bg-moss/35 focus-visible:outline-2";
 
 /** Links to the evidence behind a statement. Claim IDs open the claim. */
 export function Citations({ refs, claimIds }: { refs: string[]; claimIds: string[] }) {

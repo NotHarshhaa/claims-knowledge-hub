@@ -56,6 +56,7 @@ class Settings(BaseSettings):
 
     # Document storage
     storage_backend: Literal["local", "s3"] = "local"
+    evidence_dir: Path | None = None  # The evidence folder in data_dir when not set.
     s3_bucket: str | None = None
     s3_endpoint_url: str | None = None
     s3_region: str | None = None
@@ -71,6 +72,8 @@ class Settings(BaseSettings):
 
     @model_validator(mode="after")
     def check_consistency(self) -> "Settings":
+        if self.evidence_dir is None:
+            self.evidence_dir = self.data_dir / "evidence"
         if self.embedding_provider is None:
             self.embedding_provider = self.llm_provider
         if "gemini" in (self.llm_provider, self.embedding_provider) and not self.gemini_api_key:

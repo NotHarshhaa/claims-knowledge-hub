@@ -65,10 +65,10 @@ export default async function AuditPage({ searchParams }: PageProps<"/audit">) {
             <TableBody>
               {events.map((event) => (
                 <TableRow key={event.id}>
-                  <TableCell className="axis-label pl-5">{formatTime(event.at)}</TableCell>
+                  <TableCell className="pl-5">{formatTime(event.at)}</TableCell>
                   <TableCell>{event.actor}</TableCell>
                   <TableCell>{ACTIONS[event.action] ?? event.action}</TableCell>
-                  <TableCell className="axis-label">{event.resource}</TableCell>
+                  <TableCell className="ref-code">{event.resource}</TableCell>
                   <TableCell className="pr-5">
                     {event.allowed ? "Allowed" : <Tag tone="conflict">Refused</Tag>}
                   </TableCell>

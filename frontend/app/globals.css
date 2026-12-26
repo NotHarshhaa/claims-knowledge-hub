@@ -9,10 +9,16 @@
  * already counts in 4px steps, and --spacing-4: 4px would shrink every p-4 to a quarter.
  */
 @theme {
-  /* Each face is an open substitute that DESIGN.md names for denim, muoto and cinetype. */
-  --font-sans: "IBM Plex Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  /*
+   * operate.so sets its pages in denim, a commercial typeface. Of 24 open fonts measured against
+   * it, Radio Canada Big has the closest letter widths and proportions. If you buy a denim
+   * license, add its @font-face rules and put "denim" first here.
+   *
+   * Radio Canada Big's tabular-nums also widens spaces: use it for bare numbers, not for dates.
+   */
+  --font-sans: "Radio Canada Big Variable", ui-sans-serif, system-ui, sans-serif;
+  /* Only for reference codes such as HC-101, where every character counts. */
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
-  --font-stamp: "JetBrains Mono", ui-monospace, monospace;
   --font-heading: var(--font-sans);
 
   --text-xs: 0.75rem;
@@ -142,12 +148,17 @@
 
 /* A small label in the voice of a chart axis or a table heading. */
 @utility axis-label {
+  @apply text-xs font-medium;
+}
+
+/* The reference of a claim, document or other record. */
+@utility ref-code {
   @apply font-mono text-xs font-medium tracking-[-0.01em];
 }
 
 /* A stamped specimen label. Keep it to one or two words. */
 @utility stamp {
-  @apply font-stamp text-[0.6875rem] font-normal tracking-[0.14em] uppercase sm:tracking-[0.3em];
+  @apply text-[0.6875rem] font-semibold tracking-[0.06em] uppercase;
 }
 
 /* [ Text ] in square brackets, which screen readers skip. */

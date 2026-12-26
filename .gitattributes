@@ -1,2 +1,4 @@
 * text=auto eol=lf
 *.ico binary
+# Windows needs these line endings to run the script correctly.
+*.cmd text eol=crlf

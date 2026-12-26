@@ -55,7 +55,7 @@ export function RelevancePlot({ result }: { result: AnalysisResult }) {
                 title={title}
                 className="group flex h-7 items-center rounded-sm hover:bg-moss/25"
               >
-                <span className="axis-label w-16 shrink-0 text-link">{claim_id}</span>
+                <span className="ref-code w-16 shrink-0 text-link">{claim_id}</span>
                 <span aria-hidden="true" className="relative h-px grow">
                   <span
                     className="absolute left-0 h-px bg-ink/50 group-hover:bg-ink"
@@ -68,7 +68,7 @@ export function RelevancePlot({ result }: { result: AnalysisResult }) {
                     <Dot mark={mark} />
                   </span>
                 </span>
-                <span className="axis-label w-10 shrink-0 text-right">
+                <span className="axis-label w-10 shrink-0 text-right tabular-nums">
                   {relevance_score.toFixed(2)}
                 </span>
                 <span className="sr-only">out of 1. {MARKS[mark].text}.</span>

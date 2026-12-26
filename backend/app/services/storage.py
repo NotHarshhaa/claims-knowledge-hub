@@ -58,4 +58,4 @@ def get_storage() -> DocumentStorage:
     settings = get_settings()
     if settings.storage_backend == "s3":
         return S3Storage()
-    return LocalStorage(settings.data_dir / "evidence")
+    return LocalStorage(settings.evidence_dir)

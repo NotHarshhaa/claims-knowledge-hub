@@ -22,7 +22,7 @@ export default async function ClaimPage({ params }: PageProps<"/claims/[id]">) {
         title={claim.title}
         above={
           <>
-            <span className="axis-label bracketed mr-1">{claim.claim_id}</span>
+            <span className="ref-code bracketed mr-1">{claim.claim_id}</span>
             <Tag tone={isOpen ? "agree" : "neutral"}>{isOpen ? "Open" : "Resolved"}</Tag>
             {claim.sensitivity === "restricted" && <Tag tone="caution">Restricted</Tag>}
             {claim.is_synthetic && <Tag>Fictional data</Tag>}
@@ -37,7 +37,7 @@ export default async function ClaimPage({ params }: PageProps<"/claims/[id]">) {
           {analysis && <AnalysisView analysis={analysis} />}
           {!analysis && isOpen && (
             <div className="max-w-prose rounded-lg border border-dashed border-pine p-6">
-              <h2 className="text-xl font-medium">Not analyzed yet</h2>
+              <h2 className="text-xl font-semibold">Not analyzed yet</h2>
               <p className="mt-1">
                 Run the analysis to find similar resolved claims, see where they differ from this
                 one, and get suggested next steps with sources.

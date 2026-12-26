@@ -10,7 +10,7 @@ export default function LoginPage() {
         <Rings className="-left-5 sm:-left-7" />
         <Rings className="-right-5 rotate-180 sm:-right-7" />
         <p className="axis-label bracketed">Sign in</p>
-        <h1 className="mt-3 text-3xl font-medium">Claims Knowledge Hub</h1>
+        <h1 className="mt-3 text-3xl font-semibold">Claims Knowledge Hub</h1>
         <p className="mt-3 mb-8 text-base text-muted-foreground">
           Sign in to compare new claims with resolved ones.
         </p>

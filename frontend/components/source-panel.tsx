@@ -50,7 +50,7 @@ function SourceView({
   return (
     <>
       <SheetHeader className="gap-2 px-6 pt-5 pr-14">
-        <SheetDescription className="axis-label bracketed text-foreground">{sourceRef}</SheetDescription>
+        <SheetDescription className="ref-code bracketed text-foreground">{sourceRef}</SheetDescription>
         <SheetTitle className="text-xl">
           {source?.title ?? (error ? "Source unavailable" : "Loading source")}
         </SheetTitle>

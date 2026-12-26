@@ -16,7 +16,7 @@ export function PageTitle({
       <div className="mb-5 flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
         <div className="min-w-0">
           {above && <div className="mb-3 flex flex-wrap items-center gap-2">{above}</div>}
-          <h1 className="text-3xl font-medium">{title}</h1>
+          <h1 className="text-3xl font-semibold">{title}</h1>
           {note && <p className="mt-2 text-base text-muted-foreground">{note}</p>}
         </div>
         {action}
