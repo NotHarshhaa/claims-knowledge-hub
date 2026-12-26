@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Claims Knowledge Hub: compare insurance claims and check every source</title>
+    <meta name="description" content="Find resolved insurance claims that resemble a new one, see where they differ, and open the source behind every statement. Open source, with role-based access and a full audit log.">
+    <link rel="canonical" href="https://notharshhaa.github.io/claims-knowledge-hub/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Claims Knowledge Hub: compare insurance claims and check every source">
+    <meta property="og:description" content="Find resolved insurance claims that resemble a new one, see where they differ, and open the source behind every statement. Open source, with role-based access and a full audit log.">
+    <meta property="og:url" content="https://notharshhaa.github.io/claims-knowledge-hub/">
+    <meta property="og:image" content="https://notharshhaa.github.io/claims-knowledge-hub/images/social.png">
+    <meta property="og:image:alt" content="Claims Knowledge Hub: compare a new claim with resolved ones, and check every source">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#006310">
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="preload" href="fonts/radio-canada-big-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="site.css">
+    <script src="site.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to the content</a>
+    <header class="top field">
+      <div class="strap">
+        <a class="name" href="./">Claims Knowledge Hub</a>
+        <nav aria-label="Main">
+          <ul>
+            <li><a class="bracketed" href="./" aria-current="page">Overview</a></li>
+            <li><a class="bracketed" href="how-it-works.html">How it works</a></li>
+            <li><a class="bracketed" href="architecture.html">Architecture and design</a></li>
+            <li><a class="bracketed" href="security.html">Security and governance</a></li>
+          </ul>
+        </nav>
+        <a class="code bracketed" href="https://github.com/NotHarshhaa/claims-knowledge-hub">GitHub</a>
+      </div>
+    </header>
+    <main id="main">
+      <div class="hero field">
+        <div class="sheet">
+          <div class="rings" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="rings" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div>
+            <h1>Similar claims can end very differently</h1>
+            <p class="lead">
+              Claims Knowledge Hub finds the resolved claims that resemble a new one, shows where they
+              differ, and links every statement to its source. The adjuster decides.
+            </p>
+            <p class="actions">
+              <a class="button" href="#start">Run it yourself</a>
+              <a class="bracketed" href="how-it-works.html">See how it works</a>
+            </p>
+          </div>
+          <div class="plot" data-pick>
+            <p class="plot-title"><span class="ref">NEW-001</span> How alike are past claims?</p>
+            <p class="key">
+              <span><i class="dot comparable"></i>Comparable</span>
+              <span><i class="dot"></i>Near match</span>
+              <span><i class="dot aside"></i>Set aside</span>
+            </p>
+            <ul>
+              <li><button type="button" data-show="hc-101" aria-pressed="false"><span class="ref">HC-101</span><span class="stem" style="--at: 0.89"><i class="dot comparable"></i></span><span class="score">0.89</span></button></li>
+              <li><button type="button" data-show="hc-102" aria-pressed="true"><span class="ref">HC-102</span><span class="stem" style="--at: 0.88"><i class="dot"></i></span><span class="score">0.88</span></button></li>
+              <li><button type="button" data-show="hc-107" aria-pressed="false"><span class="ref">HC-107</span><span class="stem" style="--at: 0.84"><i class="dot"></i></span><span class="score">0.84</span></button></li>
+              <li><button type="button" data-show="hc-104" aria-pressed="false"><span class="ref">HC-104</span><span class="stem" style="--at: 0.84"><i class="dot comparable"></i></span><span class="score">0.84</span></button></li>
+              <li><button type="button" data-show="hc-103" aria-pressed="false"><span class="ref">HC-103</span><span class="stem" style="--at: 0.48"><i class="dot aside"></i></span><span class="score">0.48</span></button></li>
+              <li><button type="button" data-show="hc-108" aria-pressed="false"><span class="ref">HC-108</span><span class="stem" style="--at: 0.05"><i class="dot aside"></i></span><span class="score">0.05</span></button></li>
+            </ul>
+            <p class="scale" aria-hidden="true"><span class="bracketed">Unlike</span><span class="bracketed">Alike</span></p>
+            <div class="finding card" aria-live="polite">
+              <div id="hc-101" hidden>
+                <h2>HC-101: Paid, costs recovered <span class="tag agree">Comparable</span></h2>
+                <p>The same kind of collision and damage, under the same kind of policy. Traffic camera footage settled who had the green light. <span class="ref cite">[IN-101] [DOC-101]</span></p>
+              </div>
+              <div id="hc-102">
+                <h2>HC-102: Denied <span class="tag caution">Near match</span></h2>
+                <p>It reads like the new claim, but the driver was on a paid delivery and the policy excluded that. The new claim lists no such exclusion. <span class="ref cite">[IN-102] [DOC-102]</span></p>
+              </div>
+              <div id="hc-107" hidden>
+                <h2>HC-107: Withdrawn <span class="tag caution">Near match</span></h2>
+                <p>Coverage was in question, and corrosion showed that part of the damage was older than the reported loss. <span class="ref cite">[IN-107]</span></p>
+              </div>
+              <div id="hc-104" hidden>
+                <h2>HC-104: Partly paid <span class="tag agree">Comparable</span></h2>
+                <p>Its own records disagree about the traffic light: red in one, green in the other. The footage had been overwritten. <span class="ref cite">[EV-104-2] [IN-104]</span></p>
+              </div>
+              <div id="hc-103" hidden>
+                <h2>HC-103: Not compared <span class="tag">Set aside</span></h2>
+                <p>A rear-end collision in stationary traffic. The events are not alike enough to learn from here. <span class="ref cite">[HC-103]</span></p>
+              </div>
+              <div id="hc-108" hidden>
+                <h2>HC-108: Not compared <span class="tag">Set aside</span></h2>
+                <p>Hail damage to a parked car, which is a different kind of event. <span class="ref cite">[HC-108]</span></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="wrap">
+      <section class="band" id="watch">
+        <div class="intro">
+          <h2>From a new claim to next steps</h2>
+          <p>A recording of the app with its fictional demo claims. The analysis runs on built-in rules, so it needs no AI service and no API key.</p>
+        </div>
+        <figure class="film" data-film="images/analyze.gif" data-still="images/analyze-still.webp">
+          <picture>
+            <source media="(prefers-reduced-motion: reduce)" srcset="images/analyze-still.webp">
+            <img src="images/analyze.gif" width="1200" height="750" alt="Recording: an adjuster opens a new collision claim, runs the analysis, and scrolls through the result, the next steps, the conflicting evidence and the side-by-side comparison">
+          </picture>
+          <figcaption>
+            <span>Opening claim NEW-001 and running its first analysis.</span>
+            <button class="bracketed" type="button" hidden>Pause</button>
+          </figcaption>
+        </figure>
+        <ul class="points gap-top">
+          <li><h3>Finds what is alike</h3><p>Searches past claims by meaning, by keyword and by type of loss, damage and circumstances.</p></li>
+          <li><h3>Shows what is different</h3><p>Marks a near match when coverage or liability means the old outcome does not carry over.</p></li>
+          <li><h3>Says what to do next</h3><p>Suggests steps that helped in past claims or that close a gap in this file.</p></li>
+        </ul>
+      </section>
+      <section class="band" id="sources">
+        <div class="intro">
+          <h2>Open the source behind any statement</h2>
+        </div>
+        <div class="beside">
+          <div class="prose">
+            <p>Two records of an old claim disagree about the traffic light. One click opens the witness statement, and another opens the investigation note.</p>
+            <p>The app points out the conflict and leaves the choice to the adjuster. When a file has gaps, or no past claim is comparable, it says that too.</p>
+          </div>
+          <figure class="film" data-film="images/source.gif" data-still="images/source-still.webp">
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="images/source-still.webp">
+              <img src="images/source.gif" width="1200" height="750" loading="lazy" alt="Recording: two references in a list of conflicts are clicked, and a side panel shows first a witness statement and then an investigation note">
+            </picture>
+            <figcaption>
+              <span>Checking both sides of a conflict in HC-104.</span>
+              <button class="bracketed" type="button" hidden>Pause</button>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+      <section class="band" id="screens">
+        <div class="intro">
+          <h2>See every screen</h2>
+          <p>Pick a screen, or open the picture for its full size.</p>
+        </div>
+        <div class="screens" data-pick>
+          <div class="list">
+            <div>
+              <h3>Analyze</h3>
+              <div>
+                <button type="button" data-show="screen-analysis">The result</button>
+                <button type="button" data-show="screen-comparison">Side by side</button>
+                <button type="button" data-show="screen-source">A source</button>
+                <button type="button" data-show="screen-report">Report</button>
+              </div>
+            </div>
+            <div>
+              <h3>Manage claims</h3>
+              <div>
+                <button type="button" data-show="screen-open-claims">Open claims</button>
+                <button type="button" data-show="screen-resolved-claims">Resolved claims</button>
+                <button type="button" data-show="screen-new-claim">New claim</button>
+                <button type="button" data-show="screen-edit-claim">Edit a claim</button>
+                <button type="button" data-show="screen-record-outcome">Record an outcome</button>
+                <button type="button" data-show="screen-resolved-claim">A resolved claim</button>
+              </div>
+            </div>
+            <div>
+              <h3>Oversee</h3>
+              <div>
+                <button type="button" data-show="screen-insights">Insights</button>
+                <button type="button" data-show="screen-audit-log">Audit log</button>
+                <button type="button" data-show="screen-accounts">Accounts</button>
+                <button type="button" data-show="screen-import">Import</button>
+              </div>
+            </div>
+            <div>
+              <h3>For everyone</h3>
+              <div>
+                <button type="button" data-show="screen-sign-in">Sign in</button>
+                <button type="button" data-show="screen-account">Your account</button>
+                <button type="button" data-show="screen-phones">On a phone</button>
+              </div>
+            </div>
+          </div>
+          <div class="views">
+            <figure class="film" id="screen-analysis">
+              <a href="images/analysis.webp" aria-label="Open the full-size picture"><img src="images/analysis.webp" width="1800" height="1125" loading="lazy" alt="Analysis of a collision with a chart of similar past claims, suggested next steps and a timeline"></a>
+              <figcaption><span><b>The result.</b> The answer first, then how alike each past claim is and what to do next.</span></figcaption>
+            </figure>
+            <figure class="film" id="screen-comparison">
+              <a href="images/comparison.webp" aria-label="Open the full-size picture"><img src="images/comparison.webp" width="1800" height="1125" loading="lazy" alt="Conflicting dates of loss above a side-by-side table that marks near matches"></a>
+              <figcaption><span><b>Side by side.</b> Seven points compared with each past claim. Differences that matter stand out.</span></figcaption>
+            </figure>
+            <figure class="film" id="screen-source">
+              <a href="images/source.webp" aria-label="Open the full-size picture"><img src="images/source.webp" width="1800" height="1125" loading="lazy" alt="Panel showing the witness statement behind a comparison"></a>
+              <figcaption><span><b>A source.</b> Every reference opens the note, document or evidence behind it.</span></figcaption>
+            </figure>
+            <figure class="film" id="screen-report">
+              <a href="images/report.webp" aria-label="Open the full-size picture"><img src="images/report.webp" width="1800" height="1125" loading="lazy" alt="Analysis report with the claim, the result and the conflicting evidence"></a>
+              <figcaption><span><b>Report.</b> The whole analysis on paper, or saved as a PDF.</span></figcaption>
+            </figure>
+            <figure class="film" id="screen-open-claims">
+              <a href="images/open-claims.webp" aria-label="Open the full-size picture"><img src="images/open-claims.webp" width="1800" height="1125" loading="lazy" alt="List of open claims with their progress"></a>
+              <figcaption><span><b>Open claims.</b> Search, filter, and see which claims still need an analysis or a review.</span></figcaption>
+            </figure>
+            <figure class="film" id="screen-resolved-claims">
+              <a href="images/resolved-claims.webp" aria-label="Open the full-size picture"><img src="images/resolved-claims.webp" width="1800" height="1125" loading="lazy" alt="List of resolved claims with their outcomes"></a>
+              <figcaption><span><b>Resolved claims.</b> The past claims that new ones are compared with.</span></figcaption>
+            </figure>
+            <figure class="film" id="screen-new-claim">
+              <a href="images/new-claim.webp" aria-label="Open the full-size picture"><img src="images/new-claim.webp" width="1800" height="1125" loading="lazy" alt="Empty form for a new claim"></a>
+              <figcaption><span><b>New claim.</b> What happened, the policy and the damage.</span></figcaption>
+            </figure>
+            <figure class="film" id="screen-edit-claim">
+              <a href="images/edit-claim.webp" aria-label="Open the full-size picture"><img src="images/edit-claim.webp" width="1800" height="1125" loading="lazy" alt="Form with the details of an existing claim"></a>
+              <figcaption><span><b>Edit a claim.</b> If someone else changed the claim first, nothing is overwritten.</span></figcaption>
+            </figure>
+            <figure class="film" id="screen-record-outcome">
+              <a href="images/record-outcome.webp" aria-label="Open the full-size picture"><img src="images/record-outcome.webp" width="1800" height="1125" loading="lazy" alt="Form for the outcome, liability and settlement of a claim"></a>
+              <figcaption><span><b>Record an outcome.</b> How the claim ended and what helped, saved for later claims.</span></figcaption>
+            </figure>
+            <figure class="film" id="screen-resolved-claim">
+              <a href="images/resolved-claim.webp" aria-label="Open the full-size picture"><img src="images/resolved-claim.webp" width="1800" height="1125" loading="lazy" alt="Resolved claim that was denied because of an exclusion"></a>
+              <figcaption><span><b>A resolved claim.</b> What was decided and why, with a timeline.</span></figcaption>
+            </figure>
+            <figure class="film" id="screen-insights">
+              <a href="images/insights.webp" aria-label="Open the full-size picture"><img src="images/insights.webp" width="1800" height="1125" loading="lazy" alt="Insights page with open claims and analyses per day"></a>
+              <figcaption><span><b>Insights.</b> Workload, results, review decisions, speed and AI cost.</span></figcaption>
+            </figure>
+            <figure class="film" id="screen-audit-log">
+              <a href="images/audit-log.webp" aria-label="Open the full-size picture"><img src="images/audit-log.webp" width="1800" height="1125" loading="lazy" alt="Audit log with a refused request"></a>
+              <figcaption><span><b>Audit log.</b> Who opened or changed what, and what was refused.</span></figcaption>
+            </figure>
+            <figure class="film" id="screen-accounts">
+              <a href="images/accounts.webp" aria-label="Open the full-size picture"><img src="images/accounts.webp" width="1800" height="1125" loading="lazy" alt="List of accounts with roles and regions"></a>
+              <figcaption><span><b>Accounts.</b> Roles, regions and access for each person.</span></figcaption>
+            </figure>
+            <figure class="film" id="screen-import">
+              <a href="images/import.webp" aria-label="Open the full-size picture"><img src="images/import.webp" width="1800" height="1125" loading="lazy" alt="Form for importing claims from a file"></a>
+              <figcaption><span><b>Import.</b> Check a file first. If one claim has a problem, none is saved.</span></figcaption>
+            </figure>
+            <figure class="film" id="screen-sign-in">
+              <a href="images/sign-in.webp" aria-label="Open the full-size picture"><img src="images/sign-in.webp" width="1800" height="1125" loading="lazy" alt="Sign-in page on a sheet of paper over a green background"></a>
+              <figcaption><span><b>Sign in.</b> One account per person.</span></figcaption>
+            </figure>
+            <figure class="film" id="screen-account">
+              <a href="images/account.webp" aria-label="Open the full-size picture"><img src="images/account.webp" width="1800" height="1125" loading="lazy" alt="Account page with a form for changing the password"></a>
+              <figcaption><span><b>Your account.</b> Change a password, or sign out everywhere.</span></figcaption>
+            </figure>
+            <figure class="film" id="screen-phones">
+              <div class="phones">
+                <img src="images/phone-claims.webp" width="780" height="1688" loading="lazy" alt="Open claims on a phone">
+                <img src="images/phone-analysis.webp" width="780" height="1688" loading="lazy" alt="Claim analysis on a phone">
+              </div>
+              <figcaption><span><b>On a phone.</b> The same pages on a small screen.</span></figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+      <section class="band" id="enterprise">
+        <div class="intro">
+          <h2>For teams that have to explain their decisions</h2>
+          <p>Insurers answer to customers, auditors and regulators. These are questions they ask, and where the app keeps the answer.</p>
+        </div>
+        <div class="card">
+          <table class="stack">
+            <thead><tr><th scope="col">Question</th><th scope="col">Where the answer is</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Who opened this claim?</th><td>The audit log records views, changes and refused requests by person and time, and downloads as CSV.</td></tr>
+              <tr><th scope="row">Why was that past claim used?</th><td>Each analysis is saved with its scores, comparisons and sources. Later ones do not replace it.</td></tr>
+              <tr><th scope="row">Who made the decision?</th><td>A person. Adjusters review each analysis, and a supervisor records the outcome under their own name.</td></tr>
+              <tr><th scope="row">Can staff see claims they should not?</th><td>Access follows role and region, and it applies inside the search itself. A hidden claim cannot appear in a result.</td></tr>
+              <tr><th scope="row">Did customer data go to an AI provider?</th><td>Not by default. If you turn on Gemini, names and numbers are masked before text is sent.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="gap-top"><a class="bracketed" href="security.html">Read about security and governance</a></p>
+      </section>
+      <section class="band" id="start">
+        <div class="intro">
+          <h2>Run it yourself</h2>
+          <p>The demo claims are included. Sign in as <code>supervisor@example.test</code> with the <code>DEMO_USER_PASSWORD</code> from your <code>.env</code> file, open claim NEW-001 and run the analysis.</p>
+        </div>
+        <div class="command"><code>git clone https://github.com/NotHarshhaa/claims-knowledge-hub.git</code><button class="bracketed" type="button" data-copy="git clone https://github.com/NotHarshhaa/claims-knowledge-hub.git" hidden>Copy</button></div>
+        <div class="start gap-top">
+          <div class="card">
+            <h3>With one script</h3>
+            <p class="muted">Needs Python 3.11+ and Node.js 20.9+. Data is kept in one local file.</p>
+            <div class="command"><code>.\start.cmd</code><button class="bracketed" type="button" data-copy=".\start.cmd" hidden>Copy</button></div>
+            <p class="muted">On macOS or Linux:</p>
+            <div class="command"><code>python3 start.py</code><button class="bracketed" type="button" data-copy="python3 start.py" hidden>Copy</button></div>
+          </div>
+          <div class="card">
+            <h3>With Docker</h3>
+            <p class="muted">Also runs PostgreSQL with pgvector, as a real installation would.</p>
+            <div class="command"><code>cp .env.example .env</code><button class="bracketed" type="button" data-copy="cp .env.example .env" hidden>Copy</button></div>
+            <div class="command"><code>docker compose up --build</code><button class="bracketed" type="button" data-copy="docker compose up --build" hidden>Copy</button></div>
+          </div>
+        </div>
+        <p class="gap-top muted">Then open <code>localhost:3000</code>. The <a href="https://github.com/NotHarshhaa/claims-knowledge-hub#-getting-started">README</a> covers Gemini, manual setup and tests.</p>
+      </section>
+      </div>
+    </main>
+    <footer class="foot">
+      <div class="wrap">
+        <p class="muted">
+          Claims Knowledge Hub supports investigations. It does not decide coverage, liability or
+          settlement, and it is not legal advice. Every claim, person and place shown is fictional.
+        </p>
+        <ul>
+          <li><a href="https://github.com/NotHarshhaa/claims-knowledge-hub">Source code</a></li>
+          <li><a href="https://github.com/NotHarshhaa/claims-knowledge-hub#-documentation">Documentation</a></li>
+          <li><a href="https://github.com/NotHarshhaa/claims-knowledge-hub/blob/master/LICENSE">MIT License</a></li>
+          <li><a href="https://github.com/NotHarshhaa">Harshhaa Vardhan Reddy</a></li>
+        </ul>
+      </div>
+    </footer>
+  </body>
+</html>

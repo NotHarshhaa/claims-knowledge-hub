@@ -1,0 +1,35 @@
+# Publishes the website folder at https://notharshhaa.github.io/claims-knowledge-hub/
+# Pages has to be turned on once: Settings > Pages > Source > GitHub Actions.
+name: Website
+
+on:
+  push:
+    branches: [master]
+    paths: ["website/**", ".github/workflows/pages.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deployment at a time. A running one is allowed to finish.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Publish to GitHub Pages
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: website
+      - uses: actions/deploy-pages@v5
+        id: deployment

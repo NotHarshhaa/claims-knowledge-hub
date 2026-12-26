@@ -241,6 +241,7 @@ python -m app.evaluation
 
 ## 📚 Documentation
 
+- [Website](https://notharshhaa.github.io/claims-knowledge-hub/): a guided tour with recordings, screenshots, architecture and security. Its files are in [website](website).
 - [Architecture](docs/architecture/README.md): workflow, retrieval, data, operations and known limits
 - [API](docs/api/README.md): endpoints and the analysis result
 - [Security](docs/security/README.md): roles, personal data and a checklist before production

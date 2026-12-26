@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>How it works: Claims Knowledge Hub</title>
+    <meta name="description" content="Follow one insurance claim through search, scoring, comparison, source checks and human review, and see what the rules do and what AI may add.">
+    <link rel="canonical" href="https://notharshhaa.github.io/claims-knowledge-hub/how-it-works.html">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="How it works: Claims Knowledge Hub">
+    <meta property="og:description" content="Follow one insurance claim through search, scoring, comparison, source checks and human review, and see what the rules do and what AI may add.">
+    <meta property="og:url" content="https://notharshhaa.github.io/claims-knowledge-hub/how-it-works.html">
+    <meta property="og:image" content="https://notharshhaa.github.io/claims-knowledge-hub/images/social.png">
+    <meta property="og:image:alt" content="Claims Knowledge Hub: compare a new claim with resolved ones, and check every source">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#006310">
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="preload" href="fonts/radio-canada-big-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="site.css">
+    <script src="site.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to the content</a>
+    <header class="top field">
+      <div class="strap">
+        <a class="name" href="./">Claims Knowledge Hub</a>
+        <nav aria-label="Main">
+          <ul>
+            <li><a class="bracketed" href="./">Overview</a></li>
+            <li><a class="bracketed" href="how-it-works.html" aria-current="page">How it works</a></li>
+            <li><a class="bracketed" href="architecture.html">Architecture and design</a></li>
+            <li><a class="bracketed" href="security.html">Security and governance</a></li>
+          </ul>
+        </nav>
+        <a class="code bracketed" href="https://github.com/NotHarshhaa/claims-knowledge-hub">GitHub</a>
+      </div>
+    </header>
+    <main id="main">
+      <div class="wrap page-head">
+        <h1>How it works</h1>
+        <p>One new claim, followed from the first report to a reviewed analysis, with the real results the app gives for it.</p>
+      </div>
+      <div class="wrap with-contents">
+        <nav class="contents card" aria-labelledby="contents-title">
+          <h2 id="contents-title">On this page</h2>
+          <ul>
+            <li><a href="#example">The example claim</a></li>
+            <li><a href="#steps">Step by step</a></li>
+            <li><a href="#routes">Three routes</a></li>
+            <li><a href="#score">The score</a></li>
+            <li><a href="#ai">Rules and AI</a></li>
+            <li><a href="#changes">When a claim changes</a></li>
+            <li><a href="#learning">Closing a claim</a></li>
+          </ul>
+        </nav>
+        <div>
+          <section class="band" id="example">
+            <div class="intro">
+              <h2>The claim we will follow</h2>
+              <p>A demo claim that ships with the app. The driver and the places are fictional.</p>
+            </div>
+            <div class="claim card">
+              <div>
+                <p><span class="ref">NEW-001</span> <span class="tag agree">Open</span></p>
+                <h3>Evening intersection collision, signal disputed</h3>
+                <p>The insured was driving straight through an intersection with traffic lights on a rainy evening when an oncoming vehicle turned left across their path. Both drivers say they had a green light.</p>
+              </div>
+              <dl class="facts">
+                <dt>Damage</dt><dd>Front bumper, hood, radiator, left headlamp</dd>
+                <dt>Severity</dt><dd>Moderate</dd>
+                <dt>Policy</dt><dd>In force, racing excluded</dd>
+                <dt>On file</dt><dd>Photographs, police report, policy</dd>
+                <dt>Not known</dt><dd>Who is at fault, and how the car was being used</dd>
+              </dl>
+            </div>
+          </section>
+          <section class="band" id="steps">
+            <div class="intro">
+              <h2>What happens when you run an analysis</h2>
+            </div>
+            <ol class="steps">
+              <li>
+                <h3>Read the claim</h3>
+                <p>The app takes the type of loss, damage, circumstances, severity, coverage and evidence on file from the form. With AI turned on, it can also read them from the text, but it never overwrites what a person entered.</p>
+                <p class="here"><b>In NEW-001:</b> an intersection collision with front-end damage. Fault is still being investigated.</p>
+              </li>
+              <li>
+                <h3>Search resolved claims</h3>
+                <p>The database first leaves out every claim this person may not see. The rest are searched twice, once by meaning and once by keyword, and the two lists are merged.</p>
+                <p class="here"><b>In NEW-001:</b> six past claims are worth scoring.</p>
+              </li>
+              <li>
+                <h3>Score how alike the events are</h3>
+                <p>Each past claim gets a score from 0 to 1. Coverage, fault and outcome are left out on purpose, because two events can be alike and still end differently.</p>
+                <p class="here"><b>In NEW-001:</b> four claims score 0.84 or more. A rear-end collision scores 0.48 and hail damage 0.05, so both are set aside.</p>
+              </li>
+              <li>
+                <h3>Compare what matters</h3>
+                <p>The remaining claims are compared on seven points: incident, damage, coverage, liability, evidence, timeline and outcome. A past claim that differs in coverage or liability is marked as a near match.</p>
+                <p class="here"><b>In NEW-001:</b> HC-102 looks the same but was denied, because the driver was on a paid delivery and the policy excluded that.</p>
+              </li>
+              <li>
+                <h3>Check the sources</h3>
+                <p>Each statement has to cite a record that exists. The app also compares facts across documents, such as the date of loss or the color of the traffic light, and lists every conflict.</p>
+                <p class="here"><b>In NEW-001:</b> the records of HC-104 disagree about the color of the light and about the date of loss.</p>
+              </li>
+              <li>
+                <h3>Suggest what to do next</h3>
+                <p>Suggestions come from steps that helped in comparable claims and from gaps in this file. Each says why it is there and links to its source.</p>
+                <p class="here"><b>In NEW-001:</b> ask for traffic camera footage soon. In HC-104 it was requested after 40 days and had been overwritten.</p>
+              </li>
+              <li>
+                <h3>A person decides</h3>
+                <p>The adjuster accepts the analysis, rejects it or asks for more information, with a note. The app never says whether to pay or deny a claim.</p>
+                <p class="here"><b>In NEW-001:</b> nothing is settled until someone has read the sources.</p>
+              </li>
+            </ol>
+          </section>
+          <section class="band" id="routes">
+            <div class="intro">
+              <h2>What if nothing similar exists?</h2>
+              <p>The app does not stretch a weak match to have something to say. Pick a case to see the route it takes.</p>
+            </div>
+            <div class="route card" data-pick>
+              <div class="choices">
+                <button type="button" data-show="route-strong" data-path="path-strong" aria-pressed="true">Good matches</button>
+                <button type="button" data-show="route-weak" data-path="path-weak" aria-pressed="false">Weak matches</button>
+                <button type="button" data-show="route-none" data-path="path-none" aria-pressed="false">No match</button>
+              </div>
+              <ol class="path">
+                <li>Read the claim</li>
+                <li>Search</li>
+                <li>Score</li>
+                <li class="either">
+                  <span id="path-strong" class="on">Compare in full</span>
+                  <span id="path-weak">Show as background</span>
+                  <span id="path-none">Say nothing fits</span>
+                </li>
+                <li>Check sources</li>
+                <li>Suggest steps</li>
+              </ol>
+              <p id="route-strong" aria-live="polite">The past claims are compared side by side. Lessons are taken only from these.</p>
+              <p id="route-weak" aria-live="polite" hidden>“The historical claims found are only loosely related. Treat them as background, not as precedents.” The analysis is flagged for review, and next steps come only from gaps in the file.</p>
+              <p id="route-none" aria-live="polite" hidden>“This claim needs to be investigated on its own facts.” The analysis is flagged for review, and next steps come only from gaps in the file.</p>
+            </div>
+          </section>
+          <section class="band" id="score">
+            <div class="intro">
+              <h2>What goes into the score</h2>
+              <p>Five parts add up to 1. They describe the event, not how the claim was decided.</p>
+            </div>
+            <dl class="bars card">
+              <div><dt>Circumstances</dt><dd style="--at: 0.3">0.30</dd></div>
+              <div><dt>Wording</dt><dd style="--at: 0.25">0.25</dd></div>
+              <div><dt>Type of loss</dt><dd style="--at: 0.2">0.20</dd></div>
+              <div><dt>Damage</dt><dd style="--at: 0.2">0.20</dd></div>
+              <div><dt>Severity</dt><dd style="--at: 0.05">0.05</dd></div>
+            </dl>
+            <h3 class="gap-top">Where the limits are</h3>
+            <div class="limits" style="margin-top: 0.75rem">
+              <div><b>Set aside</b>Below 0.45</div>
+              <div><b>Weak</b>From 0.45</div>
+              <div><b>Good match</b>0.65 or more</div>
+            </div>
+            <p class="gap-top muted">These limits are settings, and they were chosen on eight demo claims. Check them against your own data before relying on them.</p>
+            <h3 class="gap-top">What each label means</h3>
+            <ul class="verdicts card" style="margin-top: 0.75rem">
+              <li><div><span class="tag agree">Similar</span></div><div><p>The point is the same in both claims.</p><p>Both are intersection collisions.</p></div></li>
+              <li><div><span class="tag caution">Different</span></div><div><p>The point differs, and it can change the result.</p><p>The old policy excluded delivery work. The new one does not list it.</p></div></li>
+              <li><div><span class="tag conflict">Conflict</span></div><div><p>Records of the same claim contradict each other.</p><p>One says the light was red, another says it was green.</p></div></li>
+            </ul>
+          </section>
+          <section class="band" id="ai">
+            <div class="intro">
+              <h2>What the rules do, and what AI may add</h2>
+              <p>Every step works without a language model. If you connect Google Gemini, it can add to four of them. If it fails, the step uses its rules and the result says so.</p>
+            </div>
+            <div class="card">
+              <table class="stack">
+                <thead><tr><th scope="col">Step</th><th scope="col">Rules, always on</th><th scope="col">AI, if you turn it on</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Read the claim</th><td data-label="Rules">Use the form</td><td data-label="AI">Fill in blanks from the text</td></tr>
+                  <tr><th scope="row">Score</th><td data-label="Rules">Work out the five parts</td><td data-label="AI">Rate how alike the events are, for 30% of the score</td></tr>
+                  <tr><th scope="row">Compare</th><td data-label="Rules">Compare seven points</td><td data-label="AI">Add up to three similarities and three differences per claim</td></tr>
+                  <tr><th scope="row">Suggest steps</th><td data-label="Rules">Use past lessons and gaps in the file</td><td data-label="AI">Add up to three steps</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="gap-top prose">AI statements are labeled in the app, and each has to pass <a href="security.html#ai">three checks</a> before anyone sees it.</p>
+          </section>
+          <section class="band" id="changes">
+            <div class="intro">
+              <h2>When new facts arrive</h2>
+              <p>Files grow. When a note or document is added, the last analysis is marked as out of date and can be run again.</p>
+            </div>
+            <figure class="film" data-film="images/changed.gif" data-still="images/changed-still.webp">
+              <picture>
+                <source media="(prefers-reduced-motion: reduce)" srcset="images/changed-still.webp">
+                <img src="images/changed.gif" width="1200" height="750" loading="lazy" alt="Recording: a supervisor adds a note with a different date of loss, sees that the analysis is out of date, runs it again and finds a new conflict at the top of the list">
+              </picture>
+              <figcaption>
+                <span>A new note gives another date of loss. The next analysis finds the conflict.</span>
+                <button class="bracketed" type="button" hidden>Pause</button>
+              </figcaption>
+            </figure>
+          </section>
+          <section class="band" id="learning">
+            <div class="intro">
+              <h2>Every closed claim helps the next one</h2>
+              <p>A supervisor records how the claim ended and which steps helped. From then on, new claims are compared with it.</p>
+              <p>No model is trained. The claim joins the search, and it leaves again if it is reopened.</p>
+            </div>
+            <figure class="film" data-film="images/outcome.gif" data-still="images/outcome-still.webp">
+              <picture>
+                <source media="(prefers-reduced-motion: reduce)" srcset="images/outcome-still.webp">
+                <img src="images/outcome.gif" width="1200" height="750" loading="lazy" alt="Recording: a supervisor fills in the outcome, liability, settlement and helpful steps of a claim and saves it, and the claim appears as resolved">
+              </picture>
+              <figcaption>
+                <span>Recording the outcome of a rear-end collision.</span>
+                <button class="bracketed" type="button" hidden>Pause</button>
+              </figcaption>
+            </figure>
+            <p class="gap-top prose">Want the details? See the <a href="architecture.html">architecture</a> or the <a href="https://github.com/NotHarshhaa/claims-knowledge-hub/blob/master/docs/evaluation/README.md">evaluation results</a>.</p>
+          </section>
+        </div>
+      </div>
+    </main>
+    <footer class="foot">
+      <div class="wrap">
+        <p class="muted">
+          Claims Knowledge Hub supports investigations. It does not decide coverage, liability or
+          settlement, and it is not legal advice. Every claim, person and place shown is fictional.
+        </p>
+        <ul>
+          <li><a href="https://github.com/NotHarshhaa/claims-knowledge-hub">Source code</a></li>
+          <li><a href="https://github.com/NotHarshhaa/claims-knowledge-hub#-documentation">Documentation</a></li>
+          <li><a href="https://github.com/NotHarshhaa/claims-knowledge-hub/blob/master/LICENSE">MIT License</a></li>
+          <li><a href="https://github.com/NotHarshhaa">Harshhaa Vardhan Reddy</a></li>
+        </ul>
+      </div>
+    </footer>
+  </body>
+</html>

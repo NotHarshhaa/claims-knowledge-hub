@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Architecture and design: Claims Knowledge Hub</title>
+    <meta name="description" content="The parts of Claims Knowledge Hub, why they were chosen, what is stored, how it is tested and deployed, its known limits, and the design of its interface.">
+    <link rel="canonical" href="https://notharshhaa.github.io/claims-knowledge-hub/architecture.html">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Architecture and design: Claims Knowledge Hub">
+    <meta property="og:description" content="The parts of Claims Knowledge Hub, why they were chosen, what is stored, how it is tested and deployed, its known limits, and the design of its interface.">
+    <meta property="og:url" content="https://notharshhaa.github.io/claims-knowledge-hub/architecture.html">
+    <meta property="og:image" content="https://notharshhaa.github.io/claims-knowledge-hub/images/social.png">
+    <meta property="og:image:alt" content="Claims Knowledge Hub: compare a new claim with resolved ones, and check every source">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#006310">
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="preload" href="fonts/radio-canada-big-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="site.css">
+    <script src="site.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to the content</a>
+    <header class="top field">
+      <div class="strap">
+        <a class="name" href="./">Claims Knowledge Hub</a>
+        <nav aria-label="Main">
+          <ul>
+            <li><a class="bracketed" href="./">Overview</a></li>
+            <li><a class="bracketed" href="how-it-works.html">How it works</a></li>
+            <li><a class="bracketed" href="architecture.html" aria-current="page">Architecture and design</a></li>
+            <li><a class="bracketed" href="security.html">Security and governance</a></li>
+          </ul>
+        </nav>
+        <a class="code bracketed" href="https://github.com/NotHarshhaa/claims-knowledge-hub">GitHub</a>
+      </div>
+    </header>
+    <main id="main">
+      <div class="wrap page-head">
+        <h1>Architecture and design</h1>
+        <p>Two services and one database. Everything beyond that is optional, so you can start small and see exactly where claim data goes.</p>
+      </div>
+      <div class="wrap with-contents">
+        <nav class="contents card" aria-labelledby="contents-title">
+          <h2 id="contents-title">On this page</h2>
+          <ul>
+            <li><a href="#system">The system</a></li>
+            <li><a href="#parts">The parts</a></li>
+            <li><a href="#decisions">Key decisions</a></li>
+            <li><a href="#data">What is stored</a></li>
+            <li><a href="#running">Running it</a></li>
+            <li><a href="#tests">Tests and limits</a></li>
+            <li><a href="#interface">Interface design</a></li>
+          </ul>
+        </nav>
+        <div>
+          <section class="band" id="system">
+            <div class="intro">
+              <h2>How the parts connect</h2>
+              <p>The browser talks to one server only. The backend and the database stay on your private network.</p>
+            </div>
+            <div class="diagram card" tabindex="0" role="region" aria-label="System diagram">
+              <svg viewBox="0 0 960 442" role="img" aria-labelledby="diagram-title diagram-text">
+                <title id="diagram-title">How the parts connect</title>
+                <desc id="diagram-text">The browser talks only to the Next.js server over HTTPS. That server calls the FastAPI backend, which reads and writes PostgreSQL and the evidence storage. Three optional services connect to the backend: Google Gemini, which receives masked text, ClamAV and OpenTelemetry or Langfuse.</desc>
+                <defs><marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 8 4 0 8z" fill="#117025"/></marker></defs>
+                <rect x="212" y="40" width="488" height="386" rx="12" fill="#f2f4f3" stroke="#6c7a79" stroke-dasharray="1 4" stroke-linecap="round"/>
+                <text class="s" x="228" y="30">Your servers</text>
+                <text class="s" x="744" y="30">Optional services</text>
+              <rect x="4" y="92" width="140" height="88" rx="10" fill="#fff" stroke="#09352e"/>
+              <text class="t" x="20" y="120">Browser</text>
+              <text class="s" x="20" y="141">Holds no token</text>
+              <text class="s" x="20" y="160">scripts can read</text>
+              <rect x="236" y="92" width="176" height="88" rx="10" fill="#fff" stroke="#09352e"/>
+              <text class="t" x="252" y="120">Next.js server</text>
+              <text class="s" x="252" y="141">Dashboard, sign-in</text>
+              <text class="s" x="252" y="160">cookie, form checks</text>
+              <rect x="484" y="92" width="196" height="88" rx="10" fill="#fff" stroke="#09352e"/>
+              <text class="t" x="500" y="120">FastAPI backend</text>
+              <text class="s" x="500" y="141">Access rules, audit log,</text>
+              <text class="s" x="500" y="160">LangGraph workflow</text>
+              <rect x="236" y="296" width="208" height="108" rx="10" fill="#fff" stroke="#09352e"/>
+              <text class="t" x="252" y="324">PostgreSQL + pgvector</text>
+              <text class="s" x="252" y="345">Claims, sources, vectors,</text>
+              <text class="s" x="252" y="364">analyses, accounts,</text>
+              <text class="s" x="252" y="383">audit log</text>
+              <rect x="484" y="296" width="196" height="88" rx="10" fill="#fff" stroke="#09352e"/>
+              <text class="t" x="500" y="324">Evidence storage</text>
+              <text class="s" x="500" y="345">Folder or S3-compatible</text>
+              <text class="s" x="500" y="364">storage</text>
+              <rect x="744" y="40" width="212" height="88" rx="10" fill="#fff" stroke="#09352e" stroke-dasharray="4 4" stroke-opacity=".7"/>
+              <text class="t" x="760" y="68">Google Gemini</text>
+              <text class="s" x="760" y="89">Gets masked text. Photos</text>
+              <text class="s" x="760" y="108">only if you turn that on</text>
+              <rect x="744" y="164" width="212" height="68" rx="10" fill="#fff" stroke="#09352e" stroke-dasharray="4 4" stroke-opacity=".7"/>
+              <text class="t" x="760" y="192">ClamAV</text>
+              <text class="s" x="760" y="213">Scans uploads</text>
+              <rect x="744" y="268" width="212" height="68" rx="10" fill="#fff" stroke="#09352e" stroke-dasharray="4 4" stroke-opacity=".7"/>
+              <text class="t" x="760" y="296">Tracing</text>
+              <text class="s" x="760" y="317">OpenTelemetry, Langfuse</text>
+              <path d="M144 136H230" fill="none" stroke="#117025" stroke-width="1.5" marker-end="url(#tip)"/>
+                <text class="l" x="158" y="126">HTTPS</text>
+              <path d="M412 136H478" fill="none" stroke="#117025" stroke-width="1.5" marker-end="url(#tip)"/>
+                <text class="l" x="428" y="126">API</text>
+              <path d="M548 180V238H340V290" fill="none" stroke="#117025" stroke-width="1.5" marker-end="url(#tip)"/>
+                <text class="l" x="352" y="258">SQL</text>
+              <path d="M616 180V290" fill="none" stroke="#117025" stroke-width="1.5" marker-end="url(#tip)"/>
+                <text class="l" x="626" y="258">Files</text>
+              <path d="M680 116H712V84H738" fill="none" stroke="#117025" stroke-width="1.5" marker-end="url(#tip)"/>
+              <path d="M680 136H712V198H738" fill="none" stroke="#117025" stroke-width="1.5" marker-end="url(#tip)"/>
+              <path d="M680 156H700V302H738" fill="none" stroke="#117025" stroke-width="1.5" marker-end="url(#tip)"/>
+              </svg>
+            </div>
+          </section>
+          <section class="band" id="parts">
+            <div class="intro">
+              <h2>What each part does</h2>
+            </div>
+            <div class="card">
+              <table class="stack">
+                <thead><tr><th scope="col">Part</th><th scope="col">Built with</th><th scope="col">What it does</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Dashboard</th><td>Next.js, React, Tailwind CSS</td><td>Shows the pages and keeps the sign-in token out of reach of browser scripts</td></tr>
+                  <tr><th scope="row">Backend</th><td>Python, FastAPI, SQLAlchemy</td><td>Applies the access rules, stores claims and writes the audit log</td></tr>
+                  <tr><th scope="row">Workflow</th><td>LangGraph</td><td>Runs an analysis step by step, with a route for good, weak and missing matches</td></tr>
+                  <tr><th scope="row">Search</th><td>pgvector, BM25</td><td>Finds past claims by meaning and by keyword, then merges both lists</td></tr>
+                  <tr><th scope="row">Database</th><td>PostgreSQL</td><td>Holds claims, sources, vectors, analyses, accounts and the audit log. A local trial can use SQLite.</td></tr>
+                  <tr><th scope="row">Files</th><td>Local folder or S3-compatible storage</td><td>Keeps uploaded evidence</td></tr>
+                  <tr><th scope="row">AI, optional</th><td>Google Gemini</td><td>Adds to the rules in four steps and never replaces them</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+          <section class="band" id="decisions">
+            <div class="intro">
+              <h2>Why it is built this way</h2>
+              <p>Every choice has a cost, so both sides are listed.</p>
+            </div>
+            <div class="card">
+              <table class="stack">
+                <thead><tr><th scope="col">Decision</th><th scope="col">Why</th><th scope="col">The cost</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Rules first, AI second</th><td data-label="Why">Results can be repeated and explained, and the app runs with no AI service.</td><td data-label="Cost">Rules notice less in free text than a model does.</td></tr>
+                  <tr><th scope="row">Vectors live next to the claims</th><td data-label="Why">One query applies the access rule and searches, so there is no second filter to forget.</td><td data-label="Cost">Search shares the database's resources.</td></tr>
+                  <tr><th scope="row">Score the event, not the outcome</th><td data-label="Why">A claim that looks the same but was denied shows up as a warning.</td><td data-label="Cost">People have to read the differences too.</td></tr>
+                  <tr><th scope="row">Keep every analysis</th><td data-label="Why">You can see later what someone knew when they decided.</td><td data-label="Cost">Data grows until you set how long to keep it.</td></tr>
+                  <tr><th scope="row">Show conflicts, do not settle them</th><td data-label="Why">Choosing which record to believe is a person's job.</td><td data-label="Cost">More for the adjuster to read.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+          <section class="band" id="data">
+            <div class="intro">
+              <h2>What is stored</h2>
+              <p>Six tables in one database. Uploaded files are kept separately.</p>
+            </div>
+            <div class="card">
+              <table class="stack">
+                <thead><tr><th scope="col">Table</th><th scope="col">Contents</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row"><code>claims</code></th><td>New and resolved claims, with their details and outcomes</td></tr>
+                  <tr><th scope="row"><code>sources</code></th><td>Notes, policy documents and evidence that can be cited</td></tr>
+                  <tr><th scope="row"><code>claim_chunks</code></th><td>Searchable passages and their vectors</td></tr>
+                  <tr><th scope="row"><code>analysis_runs</code></th><td>Every analysis with its results, timings and review</td></tr>
+                  <tr><th scope="row"><code>users</code></th><td>Accounts, roles and regions</td></tr>
+                  <tr><th scope="row"><code>audit_events</code></th><td>Who did what and when, including refused requests</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+          <section class="band" id="running">
+            <div class="intro">
+              <h2>From a laptop to a server</h2>
+            </div>
+            <div class="card">
+              <table class="stack">
+                <thead><tr><th scope="col">Setup</th><th scope="col">What you get</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row"><code>start.cmd</code> or <code>start.py</code></th><td>Everything on one computer with SQLite. Good for a first look.</td></tr>
+                  <tr><th scope="row"><code>docker compose up</code></th><td>The dashboard, the backend and PostgreSQL in containers, with demo data.</td></tr>
+                  <tr><th scope="row">Production settings for Docker</th><td>No demo data, no open database or backend ports, and no start without your own secrets. Put your HTTPS proxy in front.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <ul class="bullets gap-top prose">
+              <li><b>Health checks</b> for the process and for its database.</li>
+              <li><b>Request IDs</b> in every answer and log line, and JSON logs for a log service.</li>
+              <li><b>Database upgrades</b> run when the backend starts.</li>
+              <li><b>Traces</b> through OpenTelemetry, and AI usage through Langfuse, if you turn them on.</li>
+            </ul>
+          </section>
+          <section class="band" id="tests">
+            <div class="intro">
+              <h2>How it is tested, and where it stops</h2>
+              <p>138 backend tests run on both SQLite and PostgreSQL. A separate evaluation checks 12 analysis cases against expected answers, and all 12 pass. It uses only eight past claims, so it shows that the logic works, not how accurate the app will be on your claims. See the <a href="https://github.com/NotHarshhaa/claims-knowledge-hub/blob/master/docs/evaluation/README.md">evaluation results</a>.</p>
+            </div>
+            <div class="prose">
+              <h3>Known limits</h3>
+              <ul class="bullets">
+                <li><b>Size.</b> Keyword scores are worked out in memory, which suits thousands of claims, not millions.</li>
+                <li><b>Wording.</b> Without Gemini, the search only sees shared words. “Car” and “vehicle” look unrelated to it.</li>
+                <li><b>Conflicts.</b> Sources are compared on a fixed set of facts, such as date, traffic light and point of impact.</li>
+                <li><b>Scans.</b> A scanned PDF without a text layer is stored but not read.</li>
+                <li><b>AI checks.</b> They catch invented records, dates and amounts, but not every wrong statement.</li>
+              </ul>
+            </div>
+          </section>
+          <section class="band" id="interface">
+            <div class="intro">
+              <h2>How the interface is designed</h2>
+              <p>Adjusters read a lot, and often under time pressure. The dashboard, and this site, follow a few rules.</p>
+            </div>
+            <ul class="rules">
+              <li class="card"><div><h3>The answer comes first</h3><p>An analysis opens with one or two sentences. The chart, steps and comparison follow for those who need them.</p></div><div class="sample"><b>HC-101 and HC-104 are comparable claims.</b></div></li>
+              <li class="card"><div><h3>Never color alone</h3><p>Each state has a word, a shape or an icon as well, so it also works in print and for people who do not see the color.</p></div><div class="sample"><span class="tag agree">Comparable</span><i class="dot comparable"></i><span class="tag caution">Near match</span><i class="dot"></i></div></li>
+              <li class="card"><div><h3>Every source looks the same</h3><p>Records use one typeface and square brackets everywhere, so a link to evidence is easy to spot.</p></div><div class="sample"><span class="ref" style="color: var(--fern)">[EV-104-2] [IN-104]</span></div></li>
+              <li class="card"><div><h3>One main action per page</h3><p>Only the main button is filled. Other actions are outlined or shown as links in brackets.</p></div><div class="sample"><span class="button" style="min-height: 2.5rem">Run analysis</span><span class="bracketed" style="color: var(--fern); font-weight: 500">Edit</span></div></li>
+              <li class="card"><div><h3>Dark means conflict</h3><p>The one dark panel in an analysis is the list of contradictions.</p></div><div class="sample"><span style="padding: 0.625rem 0.875rem; border-radius: 8px; background: var(--charcoal); color: var(--bone); font-size: 0.9375rem">Red in one record, green in the other</span></div></li>
+            </ul>
+            <h3 class="gap-top">Colors</h3>
+            <ul class="swatches" style="margin-top: 0.75rem">
+              <li class="card" style="--c: #09352e"><div><b>Ink</b><span class="muted">Text</span><code>#09352e</code></div></li>
+              <li class="card" style="--c: #e0e0e0"><div><b>Sage</b><span class="muted">Page</span><code>#e0e0e0</code></div></li>
+              <li class="card" style="--c: #ffffff"><div><b>White</b><span class="muted">Cards</span><code>#ffffff</code></div></li>
+              <li class="card" style="--c: #006310"><div><b>Field</b><span class="muted">Header</span><code>#006310</code></div></li>
+              <li class="card" style="--c: #85c093"><div><b>Moss</b><span class="muted">Main action</span><code>#85c093</code></div></li>
+              <li class="card" style="--c: #117025"><div><b>Pine</b><span class="muted">Agreement</span><code>#117025</code></div></li>
+              <li class="card" style="--c: #a33a06"><div><b>Rust</b><span class="muted">Difference</span><code>#a33a06</code></div></li>
+              <li class="card" style="--c: #29211e"><div><b>Charcoal</b><span class="muted">Conflict</span><code>#29211e</code></div></li>
+            </ul>
+            <p class="gap-top prose">Text is set in Radio Canada Big, and records in IBM Plex Mono. Pages work by keyboard and on a phone. Developers can read more in the <a href="https://github.com/NotHarshhaa/claims-knowledge-hub/blob/master/docs/architecture/README.md">architecture notes</a> and the <a href="https://github.com/NotHarshhaa/claims-knowledge-hub/blob/master/docs/api/README.md">API guide</a>.</p>
+          </section>
+        </div>
+      </div>
+    </main>
+    <footer class="foot">
+      <div class="wrap">
+        <p class="muted">
+          Claims Knowledge Hub supports investigations. It does not decide coverage, liability or
+          settlement, and it is not legal advice. Every claim, person and place shown is fictional.
+        </p>
+        <ul>
+          <li><a href="https://github.com/NotHarshhaa/claims-knowledge-hub">Source code</a></li>
+          <li><a href="https://github.com/NotHarshhaa/claims-knowledge-hub#-documentation">Documentation</a></li>
+          <li><a href="https://github.com/NotHarshhaa/claims-knowledge-hub/blob/master/LICENSE">MIT License</a></li>
+          <li><a href="https://github.com/NotHarshhaa">Harshhaa Vardhan Reddy</a></li>
+        </ul>
+      </div>
+    </footer>
+  </body>
+</html>

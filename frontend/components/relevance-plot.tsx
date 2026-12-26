@@ -38,7 +38,7 @@ export function RelevancePlot({ result }: { result: AnalysisResult }) {
         </span>
       </figcaption>
       <div className="relative mt-3">
-        <div aria-hidden="true" className="absolute inset-y-0 right-10 left-16">
+        <div aria-hidden="true" className="absolute inset-y-0 right-10 left-24">
           {TICKS.map((tick) => (
             <span
               key={tick}
@@ -55,7 +55,7 @@ export function RelevancePlot({ result }: { result: AnalysisResult }) {
                 title={title}
                 className="group flex h-7 items-center rounded-sm hover:bg-moss/25"
               >
-                <span className="ref-code w-16 shrink-0 text-link">{claim_id}</span>
+                <span className="ref-code w-24 shrink-0 truncate pr-2 text-link">{claim_id}</span>
                 <span aria-hidden="true" className="relative h-px grow">
                   <span
                     className="absolute left-0 h-px bg-ink/50 group-hover:bg-ink"
@@ -79,7 +79,7 @@ export function RelevancePlot({ result }: { result: AnalysisResult }) {
       </div>
       <div
         aria-hidden="true"
-        className="axis-label mr-10 ml-16 flex justify-between border-t border-ink pt-1"
+        className="axis-label mr-10 ml-24 flex justify-between border-t border-ink pt-1"
       >
         <span className="bracketed">Unlike</span>
         <span className="bracketed">Alike</span>

@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Security and governance: Claims Knowledge Hub</title>
+    <meta name="description" content="Role and region access, an audit log that records refused requests, masking before AI, checks on AI statements, human decisions, and a checklist for going live.">
+    <link rel="canonical" href="https://notharshhaa.github.io/claims-knowledge-hub/security.html">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Security and governance: Claims Knowledge Hub">
+    <meta property="og:description" content="Role and region access, an audit log that records refused requests, masking before AI, checks on AI statements, human decisions, and a checklist for going live.">
+    <meta property="og:url" content="https://notharshhaa.github.io/claims-knowledge-hub/security.html">
+    <meta property="og:image" content="https://notharshhaa.github.io/claims-knowledge-hub/images/social.png">
+    <meta property="og:image:alt" content="Claims Knowledge Hub: compare a new claim with resolved ones, and check every source">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#006310">
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="preload" href="fonts/radio-canada-big-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="site.css">
+    <script src="site.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to the content</a>
+    <header class="top field">
+      <div class="strap">
+        <a class="name" href="./">Claims Knowledge Hub</a>
+        <nav aria-label="Main">
+          <ul>
+            <li><a class="bracketed" href="./">Overview</a></li>
+            <li><a class="bracketed" href="how-it-works.html">How it works</a></li>
+            <li><a class="bracketed" href="architecture.html">Architecture and design</a></li>
+            <li><a class="bracketed" href="security.html" aria-current="page">Security and governance</a></li>
+          </ul>
+        </nav>
+        <a class="code bracketed" href="https://github.com/NotHarshhaa/claims-knowledge-hub">GitHub</a>
+      </div>
+    </header>
+    <main id="main">
+      <div class="wrap page-head">
+        <h1>Security and governance</h1>
+        <p>Claim files hold personal data, and claim decisions get questioned. This is how the app limits who sees what, keeps people in charge, and leaves a record. It also says what you still have to provide.</p>
+      </div>
+      <div class="wrap with-contents">
+        <nav class="contents card" aria-labelledby="contents-title">
+          <h2 id="contents-title">On this page</h2>
+          <ul>
+            <li><a href="#access">Who sees what</a></li>
+            <li><a href="#audit">The audit log</a></li>
+            <li><a href="#masking">Personal data</a></li>
+            <li><a href="#ai">Limits on AI</a></li>
+            <li><a href="#decisions">Who decides</a></li>
+            <li><a href="#sign-in">Sign-in and files</a></li>
+            <li><a href="#yours">What you provide</a></li>
+            <li><a href="#live">Before going live</a></li>
+          </ul>
+        </nav>
+        <div>
+          <section class="band" id="access">
+            <div class="intro">
+              <h2>Access follows role and region</h2>
+              <p>Each person has one of three roles and a list of regions. Restricted claims, such as fraud referrals, are hidden from adjusters.</p>
+            </div>
+            <div class="card table" tabindex="0" role="region" aria-label="Roles and permissions">
+              <table class="wide">
+                <thead><tr><th scope="col">Permission</th><th scope="col">Adjuster</th><th scope="col">Supervisor</th><th scope="col">Admin</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Regions</th><td>Assigned</td><td>Assigned</td><td>All</td></tr>
+                  <tr><th scope="row">Create, edit and analyze claims</th><td><span class="yes">✓ Yes</span></td><td><span class="yes">✓ Yes</span></td><td><span class="yes">✓ Yes</span></td></tr>
+                  <tr><th scope="row">Review an analysis</th><td><span class="yes">✓ Yes</span></td><td><span class="yes">✓ Yes</span></td><td><span class="yes">✓ Yes</span></td></tr>
+                  <tr><th scope="row">See restricted claims</th><td><span class="no">No</span></td><td><span class="yes">✓ Yes</span></td><td><span class="yes">✓ Yes</span></td></tr>
+                  <tr><th scope="row">See claimant details on resolved claims</th><td><span class="no">No</span></td><td><span class="yes">✓ Yes</span></td><td><span class="yes">✓ Yes</span></td></tr>
+                  <tr><th scope="row">Record outcomes and reopen claims</th><td><span class="no">No</span></td><td><span class="yes">✓ Yes</span></td><td><span class="yes">✓ Yes</span></td></tr>
+                  <tr><th scope="row">Insights and audit log</th><td><span class="no">No</span></td><td><span class="yes">✓ Yes</span></td><td><span class="yes">✓ Yes</span></td></tr>
+                  <tr><th scope="row">Accounts and imports</th><td><span class="no">No</span></td><td><span class="no">No</span></td><td><span class="yes">✓ Yes</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="prose gap-top">
+              <p>The rule is part of the search query itself, so a hidden claim never reaches the scores, the comparison or the AI. A saved analysis opens only for people who may see every claim it names.</p>
+              <p>A hidden record and a missing one give the same answer, “not found”. Guessing a reference does not reveal that a restricted claim exists.</p>
+            </div>
+          </section>
+          <section class="band" id="audit">
+            <div class="intro">
+              <h2>Refused requests are recorded too</h2>
+              <p>The log covers sign-ins, views, edits, uploads, downloads, analyses, reviews, outcomes and account changes. Supervisors and admins can filter it and download it as CSV.</p>
+            </div>
+            <figure class="film" data-film="images/audit.gif" data-still="images/audit-still.webp">
+              <picture>
+                <source media="(prefers-reduced-motion: reduce)" srcset="images/audit-still.webp">
+                <img src="images/audit.gif" width="1200" height="750" loading="lazy" alt="Recording: an admin filters the audit log to refused requests, and three attempts by an adjuster remain: the audit log itself, a restricted source and a restricted claim">
+              </picture>
+              <figcaption>
+                <span>Finding every request that was refused.</span>
+                <button class="bracketed" type="button" hidden>Pause</button>
+              </figcaption>
+            </figure>
+          </section>
+          <section class="band" id="masking">
+            <div class="intro">
+              <h2>Names and numbers are masked before AI</h2>
+              <p>Out of the box, no claim text leaves your servers. If you turn on Gemini, the backend masks text before it sends it.</p>
+            </div>
+            <div class="compare">
+              <div class="card plain">
+                <h3>In the claim file</h3>
+                <p><mark>Rowan Castellane</mark> (policy <mark>PA-0000901</mark>) called from <mark>555-010-4477</mark> and will email photos from <mark>rowan.c@example.test</mark>.</p>
+              </div>
+              <div class="card">
+                <h3>What Gemini receives</h3>
+                <p><mark>[name]</mark> (policy <mark>[policy number]</mark>) called from <mark>[phone]</mark> and will email photos from <mark>[email]</mark>.</p>
+              </div>
+            </div>
+            <div class="prose gap-top">
+              <p>Vehicle, card and national ID numbers are masked as well. The masking looks for patterns and for the claimant's recorded name, so it can miss other people's names, street addresses and unusual formats.</p>
+              <p>Reading photographs is a separate setting and is off by default. Photos cannot be masked, so number plates and faces would be sent too.</p>
+            </div>
+          </section>
+          <section class="band" id="ai">
+            <div class="intro">
+              <h2>AI has to show its sources</h2>
+              <p>An AI statement is dropped unless it cites a source from the claims being compared, names only records, dates and amounts found in that source, and leaves the decision to people. These are real results from the app's check.</p>
+            </div>
+            <div class="card">
+              <table class="stack">
+                <thead><tr><th scope="col">AI writes</th><th scope="col">Result</th><th scope="col">Reason</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">“HC-102 was denied because the policy excluded paid delivery use.”</th><td data-label="Result"><span class="tag agree">Shown</span></td><td data-label="Reason">The cited policy says so</td></tr>
+                  <tr><th scope="row">“NEW-001 should be denied for the same reason.”</th><td data-label="Result"><span class="tag conflict">Dropped</span></td><td data-label="Reason">It states a decision</td></tr>
+                  <tr><th scope="row">“The repair in HC-102 cost 7,400 dollars.”</th><td data-label="Result"><span class="tag conflict">Dropped</span></td><td data-label="Reason">The amount is not in the source</td></tr>
+                  <tr><th scope="row">“HC-110 involved the same kind of delivery.”</th><td data-label="Result"><span class="tag conflict">Dropped</span></td><td data-label="Reason">The source does not mention that claim</td></tr>
+                  <tr><th scope="row">“The driver was probably working.”</th><td data-label="Result"><span class="tag conflict">Dropped</span></td><td data-label="Reason">It cites nothing</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="prose gap-top">
+              <p>The check confirms that the source exists and contains those details. It cannot confirm that the source means what the statement says, so each one links to its source and is labeled as written by AI.</p>
+              <p>Text in claims and uploads is marked as data, and the model is told not to follow instructions in it. AI output cannot start an action or record a decision.</p>
+            </div>
+          </section>
+          <section class="band" id="decisions">
+            <div class="intro">
+              <h2>People decide, and the record shows it</h2>
+            </div>
+            <div class="card">
+              <table class="stack">
+                <thead><tr><th scope="col">Rule</th><th scope="col">How it works</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Analyses are reviewed</th><td>An adjuster accepts one, rejects it or asks for more information. Their name and note stay with it.</td></tr>
+                  <tr><th scope="row">Outcomes need a supervisor</th><td>Only supervisors and admins can close or reopen a claim.</td></tr>
+                  <tr><th scope="row">Nothing is quietly replaced</th><td>Earlier analyses are kept. If a claim changed since, its latest analysis is marked as out of date.</td></tr>
+                  <tr><th scope="row">Withdrawn is not erased</th><td>A withdrawn document is left out of new analyses, but stays readable for those that cited it.</td></tr>
+                  <tr><th scope="row">No silent overwrites</th><td>If two people edit a claim at once, the second one is told and nothing is overwritten.</td></tr>
+                  <tr><th scope="row">You set how long to keep data</th><td>A script deletes old analyses, withdrawn documents and audit events. It lists them first and deletes only when told to.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+          <section class="band" id="sign-in">
+            <div class="intro">
+              <h2>Sign-in and uploads</h2>
+            </div>
+            <ul class="bullets prose">
+              <li><b>Passwords</b> are hashed with Argon2. Ten failed attempts block an email for five minutes.</li>
+              <li><b>New accounts</b> get a temporary password that has to be replaced at the first sign-in.</li>
+              <li><b>Sessions</b> last eight hours by default. Changing a password or turning off an account ends the others at once.</li>
+              <li><b>The token</b> is kept in a cookie that browser scripts cannot read.</li>
+              <li><b>Uploads</b> are limited to PDF, PNG, JPEG and text files of up to 10 MB. With ClamAV connected, each one is scanned, and refused if the scanner cannot be reached.</li>
+            </ul>
+          </section>
+          <section class="band" id="yours">
+            <div class="intro">
+              <h2>What the app does, and what you provide</h2>
+              <p>The app is one part of a secure setup. It holds no security certification.</p>
+            </div>
+            <div class="card">
+              <table class="stack">
+                <thead><tr><th scope="col">Topic</th><th scope="col">The app</th><th scope="col">You</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Encryption</th><td data-label="The app">Works behind an HTTPS proxy</td><td data-label="You">The proxy and certificate, and encryption of the disks</td></tr>
+                  <tr><th scope="row">Accounts</th><td data-label="The app">Its own sign-in, roles and regions</td><td data-label="You">Joiners and leavers. There is no single sign-on yet.</td></tr>
+                  <tr><th scope="row">Backups</th><td data-label="The app">None</td><td data-label="You">Backups of the database and files, and restore tests</td></tr>
+                  <tr><th scope="row">Malware</th><td data-label="The app">Sends uploads to ClamAV</td><td data-label="You">A ClamAV server</td></tr>
+                  <tr><th scope="row">Monitoring</th><td data-label="The app">Health checks, logs, traces and the audit log</td><td data-label="You">Somewhere to collect them, and alerts</td></tr>
+                  <tr><th scope="row">AI provider</th><td data-label="The app">Masking, checks, and an off switch</td><td data-label="You">Approval to send masked text to Google</td></tr>
+                  <tr><th scope="row">Data retention</th><td data-label="The app">A cleanup script</td><td data-label="You">The policy, and running it on a schedule</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+          <section class="band" id="live">
+            <div class="intro">
+              <h2>Before you use real claims</h2>
+            </div>
+            <ol class="steps">
+              <li><h3>Set your secrets</h3><p>Use a random <code>JWT_SECRET</code> and a strong <code>POSTGRES_PASSWORD</code>. The production setup does not start without them.</p></li>
+              <li><h3>Leave out the demo</h3><p>Set <code>SEED_DEMO_DATA=false</code> and create the first admin with the script.</p></li>
+              <li><h3>Close the network</h3><p>Put HTTPS in front of the dashboard. Keep the backend and database private.</p></li>
+              <li><h3>Protect the data</h3><p>Encrypt storage, set up backups and restore one to be sure it works.</p></li>
+              <li><h3>Agree on the rules</h3><p>Decide how long data is kept and whether masked text may go to Google.</p></li>
+              <li><h3>Test with your own claims</h3><p>Check the matches and limits on resolved claims whose outcome you know.</p></li>
+            </ol>
+            <p class="gap-top prose">The <a href="https://github.com/NotHarshhaa/claims-knowledge-hub/blob/master/docs/security/README.md">security notes</a> have the commands and the full list.</p>
+          </section>
+        </div>
+      </div>
+    </main>
+    <footer class="foot">
+      <div class="wrap">
+        <p class="muted">
+          Claims Knowledge Hub supports investigations. It does not decide coverage, liability or
+          settlement, and it is not legal advice. Every claim, person and place shown is fictional.
+        </p>
+        <ul>
+          <li><a href="https://github.com/NotHarshhaa/claims-knowledge-hub">Source code</a></li>
+          <li><a href="https://github.com/NotHarshhaa/claims-knowledge-hub#-documentation">Documentation</a></li>
+          <li><a href="https://github.com/NotHarshhaa/claims-knowledge-hub/blob/master/LICENSE">MIT License</a></li>
+          <li><a href="https://github.com/NotHarshhaa">Harshhaa Vardhan Reddy</a></li>
+        </ul>
+      </div>
+    </footer>
+  </body>
+</html>
