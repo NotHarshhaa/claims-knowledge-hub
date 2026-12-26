@@ -49,13 +49,13 @@ function SourceView({
   const { source, error, isLoading } = useSource(sourceRef);
   return (
     <>
-      <SheetHeader className="pr-12">
-        <SheetDescription className="font-mono">{sourceRef}</SheetDescription>
-        <SheetTitle className="text-lg leading-snug">
+      <SheetHeader className="gap-2 px-6 pt-5 pr-14">
+        <SheetDescription className="axis-label bracketed text-foreground">{sourceRef}</SheetDescription>
+        <SheetTitle className="text-xl">
           {source?.title ?? (error ? "Source unavailable" : "Loading source")}
         </SheetTitle>
       </SheetHeader>
-      <div className="flex flex-col gap-5 px-4 pb-6" aria-busy={isLoading}>
+      <div className="flex flex-col gap-5 px-6 pb-6" aria-busy={isLoading}>
         {isLoading && <Skeleton className="h-32 w-full" />}
         {error && <p role="alert">{error}</p>}
         {source && (
@@ -74,13 +74,13 @@ function SourceView({
                 <Link
                   href={`/claims/${source.claim_id}`}
                   onClick={onNavigate}
-                  className="text-primary underline underline-offset-4"
+                  className="font-medium text-link underline decoration-dotted underline-offset-4"
                 >
                   <span className="font-mono">{source.claim_id}</span> {source.claim_title}
                 </Link>
               </dd>
             </dl>
-            <p className="border-t pt-5 text-base leading-relaxed whitespace-pre-wrap">
+            <p className="border-t border-dotted border-pine pt-5 text-base whitespace-pre-wrap">
               {source.content || "This file has no text to show. Download it to view it."}
             </p>
             {source.has_file && (
@@ -88,7 +88,7 @@ function SourceView({
                 href={`/api/sources/${source.ref}/file`}
                 className={buttonVariants({ variant: "outline", className: "self-start" })}
               >
-                <DownloadIcon aria-hidden="true" />
+                <DownloadIcon aria-hidden="true" className="stroke-[1.25]" />
                 Download file
               </a>
             )}

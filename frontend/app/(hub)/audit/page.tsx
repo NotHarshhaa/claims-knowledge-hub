@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { PageTitle } from "@/components/page-title";
 import { Tag } from "@/components/tag";
 import {
   Table,
@@ -35,38 +36,40 @@ export default async function AuditPage({ searchParams }: PageProps<"/audit">) {
   const events = await getAuditEvents(refusedOnly);
   return (
     <>
-      <h1 className="text-2xl font-semibold">Audit log</h1>
-      <p className="mb-6 text-muted-foreground">
-        The latest 200 events.{" "}
-        <Link
-          href={refusedOnly ? "/audit" : "/audit?show=refused"}
-          className="text-primary underline underline-offset-4"
-        >
-          {refusedOnly ? "Show all events" : "Show refused requests only"}
-        </Link>
-      </p>
+      <PageTitle
+        title="Audit log"
+        note="The latest 200 events."
+        action={
+          <Link
+            href={refusedOnly ? "/audit" : "/audit?show=refused"}
+            className="text-link-bracketed"
+          >
+            {refusedOnly ? "Show all events" : "Show refused requests only"}
+          </Link>
+        }
+      />
       {events.length === 0 ? (
         <p>No events to show.</p>
       ) : (
-        <div className="overflow-hidden rounded-lg border bg-card">
+        <div className="overflow-hidden rounded-lg border-[0.5px] bg-card">
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead className="pl-4">Time</TableHead>
+                <TableHead className="pl-5">Time</TableHead>
                 <TableHead>Person</TableHead>
                 <TableHead>Action</TableHead>
                 <TableHead>Record</TableHead>
-                <TableHead className="pr-4">Result</TableHead>
+                <TableHead className="pr-5">Result</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {events.map((event) => (
                 <TableRow key={event.id}>
-                  <TableCell className="pl-4 tabular-nums">{formatTime(event.at)}</TableCell>
+                  <TableCell className="axis-label pl-5">{formatTime(event.at)}</TableCell>
                   <TableCell>{event.actor}</TableCell>
                   <TableCell>{ACTIONS[event.action] ?? event.action}</TableCell>
-                  <TableCell className="font-mono text-xs">{event.resource}</TableCell>
-                  <TableCell className="pr-4">
+                  <TableCell className="axis-label">{event.resource}</TableCell>
+                  <TableCell className="pr-5">
                     {event.allowed ? "Allowed" : <Tag tone="conflict">Refused</Tag>}
                   </TableCell>
                 </TableRow>

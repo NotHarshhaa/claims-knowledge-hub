@@ -5,14 +5,34 @@ export const metadata: Metadata = { title: "Sign in" };
 
 export default function LoginPage() {
   return (
-    <main className="mx-auto flex min-h-dvh max-w-sm flex-col justify-center px-4 py-12">
-      <h1 className="text-2xl font-semibold">Claims Knowledge Hub</h1>
-      <p className="mt-1 mb-6 text-muted-foreground">
-        Sign in to compare new claims with resolved ones.
-      </p>
-      <div className="rounded-lg border bg-card p-5">
+    <div className="green-field flex min-h-dvh items-center justify-center px-5 py-12 sm:px-12">
+      <main className="relative w-full max-w-md border border-charcoal bg-background px-8 py-12 sm:px-14 sm:py-16">
+        <Rings className="-left-5 sm:-left-7" />
+        <Rings className="-right-5 rotate-180 sm:-right-7" />
+        <p className="axis-label bracketed">Sign in</p>
+        <h1 className="mt-3 text-3xl font-medium">Claims Knowledge Hub</h1>
+        <p className="mt-3 mb-8 text-base text-muted-foreground">
+          Sign in to compare new claims with resolved ones.
+        </p>
         <SignInForm />
-      </div>
-    </main>
+      </main>
+    </div>
+  );
+}
+
+/** Binder rings that hold the sheet at one edge. */
+function Rings({ className }: { className: string }) {
+  return (
+    <div
+      aria-hidden="true"
+      className={`pointer-events-none absolute inset-y-14 flex flex-col justify-between ${className}`}
+    >
+      {[0, 1, 2].map((ring) => (
+        <span key={ring} className="flex items-center">
+          <span className="z-1 h-2.5 w-8 border border-charcoal bg-bone sm:w-11" />
+          <span className="-ml-1.5 h-5 w-4 rounded-full border border-charcoal bg-field" />
+        </span>
+      ))}
+    </div>
   );
 }

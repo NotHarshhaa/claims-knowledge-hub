@@ -3,12 +3,12 @@ export function FormStatus({ error, success }: { error?: string; success?: strin
   return (
     <div aria-live="polite">
       {error && (
-        <p className="rounded-md border border-conflict/25 bg-conflict-soft px-3 py-2 text-sm text-conflict">
+        <p className="rounded-lg border-[0.5px] border-ember bg-caution-soft px-3 py-2 text-caution">
           {error}
         </p>
       )}
       {success && (
-        <p className="rounded-md border border-agree/25 bg-agree-soft px-3 py-2 text-sm text-agree">
+        <p className="rounded-lg border-[0.5px] border-agree bg-agree-soft px-3 py-2 text-agree">
           {success}
         </p>
       )}

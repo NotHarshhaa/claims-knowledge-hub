@@ -12,7 +12,8 @@ export function NavLinks({ links }: { links: { href: string; text: string }[] })
           <Link
             href={href}
             aria-current={pathname === href ? "page" : undefined}
-            className="inline-flex h-12 items-center border-b-2 border-transparent px-2 text-sm font-medium whitespace-nowrap text-muted-foreground hover:text-foreground aria-[current=page]:border-primary aria-[current=page]:text-foreground sm:px-3"
+            // The brackets are always there, so the links do not move when the page changes.
+            className="bracketed inline-flex h-10 items-center gap-1 px-1 font-medium whitespace-nowrap not-aria-[current=page]:before:invisible not-aria-[current=page]:after:invisible hover:text-link aria-[current=page]:text-link sm:px-1.5"
           >
             {text}
           </Link>

@@ -32,7 +32,9 @@ export function EvidenceForm({ claimId }: { claimId: string }) {
   });
   return (
     <details open={state.attempt > 0 || undefined}>
-      <summary className="cursor-pointer text-sm font-medium text-primary">Add evidence</summary>
+      <summary className="w-fit cursor-pointer">
+        <span className="text-link-bracketed">Add evidence</span>
+      </summary>
       <form key={state.attempt} action={action} className="mt-3 flex flex-col gap-3">
         <Field>
           <FieldLabel htmlFor="evidence-file">File</FieldLabel>
@@ -81,7 +83,7 @@ export function EvidenceForm({ claimId }: { claimId: string }) {
           <FieldDescription>Describe photographs here. Their contents are not read.</FieldDescription>
         </Field>
         <FormStatus error={state.error} success={state.success} />
-        <Button type="submit" disabled={isPending} className="self-start">
+        <Button type="submit" variant="outline" disabled={isPending} className="self-start">
           {isPending ? "Adding file" : "Add file"}
         </Button>
       </form>

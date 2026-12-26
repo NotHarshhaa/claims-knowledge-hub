@@ -1,6 +1,7 @@
+import { ClaimTimeline } from "@/components/claim-timeline";
 import { SourceList } from "@/components/source-list";
 import { EvidenceForm } from "@/components/evidence-form";
-import { formatDate, label } from "@/lib/format";
+import { label } from "@/lib/format";
 import type { AnalysisResult, ClaimAttributes, ClaimDetail } from "@/types/api";
 
 const ATTRIBUTES: [keyof ClaimAttributes, string][] = [
@@ -18,21 +19,23 @@ export function ClaimFacts({ claim, analysis }: { claim: ClaimDetail; analysis?:
   const attributes = analysis?.attributes ?? claim.attributes;
   const exclusions = attributes.policy_exclusions.map(label).join(", ");
   return (
-    <div className="flex flex-col gap-6 text-sm">
+    <div className="flex flex-col divide-y-[0.5px] rounded-lg border-[0.5px] bg-card px-5 *:py-5">
       <section>
-        <h2 className="text-base font-semibold">What happened</h2>
-        <p className="mt-1.5 leading-relaxed">{claim.description}</p>
-        <p className="mt-2 leading-relaxed">{claim.damage_description}</p>
+        <h2 className="text-base font-medium">What happened</h2>
+        <p className="mt-2">{claim.description}</p>
+        <p className="mt-2">{claim.damage_description}</p>
       </section>
       <section>
-        <h2 className="text-base font-semibold">Claim details</h2>
-        <dl className="mt-1.5 grid grid-cols-[7rem_1fr] gap-x-3 gap-y-1.5">
+        <h2 className="mb-3 text-base font-medium">Timeline</h2>
+        <ClaimTimeline claim={claim} />
+      </section>
+      <section>
+        <h2 className="text-base font-medium">Claim details</h2>
+        <dl className="mt-2 grid grid-cols-[7rem_1fr] gap-x-3 gap-y-1.5">
           <Fact name="Claimant" value={claim.claimant_name} />
           <Fact name="Policy" value={claim.policy_number} mono />
           <Fact name="Insured item" value={claim.asset} />
           <Fact name="Location" value={claim.location} />
-          <Fact name="Date of loss" value={formatDate(claim.incident_date)} />
-          <Fact name="Reported" value={formatDate(claim.reported_date)} />
           {ATTRIBUTES.filter(([key]) => attributes[key] !== "not_applicable").map(([key, name]) => (
             <Fact
               key={key}
@@ -49,7 +52,7 @@ export function ClaimFacts({ claim, analysis }: { claim: ClaimDetail; analysis?:
         </dl>
       </section>
       <section>
-        <h2 className="text-base font-semibold">Documents</h2>
+        <h2 className="text-base font-medium">Documents</h2>
         <SourceList sources={claim.sources} />
         {claim.kind === "new" && (
           <div className="mt-3">

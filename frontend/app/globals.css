@@ -4,11 +4,57 @@
 
 @custom-variant dark (&:is(.dark *));
 
-@theme inline {
-  --font-sans: "Public Sans Variable", ui-sans-serif, system-ui, sans-serif;
+/*
+ * The look is described in DESIGN.md. Its --spacing-* tokens are left out on purpose: Tailwind
+ * already counts in 4px steps, and --spacing-4: 4px would shrink every p-4 to a quarter.
+ */
+@theme {
+  /* Each face is an open substitute that DESIGN.md names for denim, muoto and cinetype. */
+  --font-sans: "IBM Plex Sans Variable", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --font-stamp: "JetBrains Mono", ui-monospace, monospace;
   --font-heading: var(--font-sans);
 
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1.38;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.5;
+  --text-sm--letter-spacing: 0.012em;
+  --text-base: 1rem;
+  --text-base--line-height: 1.44;
+  --text-base--letter-spacing: 0.012em;
+  --text-lg: 1.125rem;
+  --text-lg--line-height: 1.4;
+  --text-xl: 1.25rem;
+  --text-xl--line-height: 1.35;
+  --text-3xl: 2rem;
+  --text-3xl--line-height: 1.17;
+
+  --radius-sm: 4px;
+  --radius-md: 4px;
+  --radius-lg: 12px;
+  --radius-xl: 12px;
+  --radius-2xl: 18px;
+  --radius-3xl: 24px;
+  --radius-4xl: 24px;
+
+  --color-ink: #09352e;
+  --color-bone: #ffffff;
+  --color-sage: #e0e0e0;
+  --color-ash: #e5e5e5;
+  --color-lichen: #cad3d2;
+  --color-slate: #6c7a79;
+  --color-charcoal: #29211e;
+  --color-moss: #85c093;
+  --color-fern: #007010;
+  --color-pine: #117025;
+  --color-emerald: #008023;
+  /* From operate.so: the green field behind its pages, and its one warning color. */
+  --color-field: #006310;
+  --color-ember: #eb5c14;
+}
+
+@theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -27,64 +73,57 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-link: var(--link);
 
   /* What a finding means for the adjuster. Always paired with an icon or words. */
   --color-agree: var(--agree);
   --color-agree-soft: var(--agree-soft);
   --color-caution: var(--caution);
   --color-caution-soft: var(--caution-soft);
-  --color-conflict: var(--conflict);
-  --color-conflict-soft: var(--conflict-soft);
-
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
 }
 
 :root {
   color-scheme: light;
 
-  --background: oklch(0.975 0.004 220);
-  --foreground: oklch(0.25 0.025 235);
-  --card: oklch(1 0 0);
+  --background: var(--color-sage);
+  --foreground: var(--color-ink);
+  --card: var(--color-bone);
   --card-foreground: var(--foreground);
-  --popover: oklch(1 0 0);
+  --popover: var(--color-bone);
   --popover-foreground: var(--foreground);
-  --primary: oklch(0.4 0.075 225);
-  --primary-foreground: oklch(0.99 0.003 220);
-  --secondary: oklch(0.945 0.01 220);
+  /* The only filled action color. Use it for one action on each screen. */
+  --primary: var(--color-moss);
+  --primary-foreground: var(--color-ink);
+  --secondary: var(--color-ash);
   --secondary-foreground: var(--foreground);
-  --muted: oklch(0.955 0.007 220);
-  --muted-foreground: oklch(0.48 0.02 230);
-  --accent: oklch(0.94 0.018 220);
+  --muted: var(--color-ash);
+  /* Slate is too light for words on sage (3.4:1), so text uses a darker step (5.5:1). */
+  --muted-foreground: #4c5a58;
+  --accent: #f2f4f3;
   --accent-foreground: var(--foreground);
-  --destructive: oklch(0.5 0.18 25);
-  --border: oklch(0.895 0.01 220);
-  --input: oklch(0.8 0.015 220);
-  --ring: oklch(0.55 0.09 225);
-  --radius: 0.375rem;
+  --destructive: var(--caution);
+  --border: var(--color-lichen);
+  --input: var(--color-slate);
+  --ring: var(--color-fern);
+  --link: var(--color-fern);
 
-  --agree: oklch(0.44 0.09 155);
-  --agree-soft: oklch(0.955 0.025 155);
-  --caution: oklch(0.47 0.1 65);
-  --caution-soft: oklch(0.965 0.04 85);
-  --conflict: oklch(0.48 0.16 25);
-  --conflict-soft: oklch(0.965 0.02 25);
+  --agree: var(--color-pine);
+  --agree-soft: #e3f0e6;
+  /* Ember, darkened until it is readable as text. */
+  --caution: #a33a06;
+  --caution-soft: #fdeee6;
 }
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border outline-ring;
   }
   html {
     @apply font-sans;
+    font-feature-settings: "liga" 0;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-sm text-foreground;
   }
   h1,
   h2,
@@ -99,4 +138,39 @@
       transition-duration: 0.01ms !important;
     }
   }
+}
+
+/* A small label in the voice of a chart axis or a table heading. */
+@utility axis-label {
+  @apply font-mono text-xs font-medium tracking-[-0.01em];
+}
+
+/* A stamped specimen label. Keep it to one or two words. */
+@utility stamp {
+  @apply font-stamp text-[0.6875rem] font-normal tracking-[0.14em] uppercase sm:tracking-[0.3em];
+}
+
+/* [ Text ] in square brackets, which screen readers skip. */
+@utility bracketed {
+  &::before {
+    content: "[ " / "";
+  }
+  &::after {
+    content: " ]" / "";
+  }
+}
+
+@utility text-link-bracketed {
+  @apply bracketed cursor-pointer font-medium text-link decoration-dotted underline-offset-4 hover:underline;
+}
+
+/* The green field: dotted plumb lines with a few plotted points. */
+@utility green-field {
+  background-color: var(--color-field);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='260' fill='none' stroke='%2385c093' stroke-opacity='.6'%3E%3Ccircle cx='38' cy='42' r='5.5'/%3E%3Ccircle cx='121' cy='18' r='5.5'/%3E%3Ccircle cx='98' cy='118' r='5.5'/%3E%3Ccircle cx='203' cy='74' r='5.5'/%3E%3Ccircle cx='182' cy='206' r='5.5'/%3E%3Ccircle cx='287' cy='31' r='5.5'/%3E%3Ccircle cx='308' cy='152' r='5.5'/%3E%3Ccircle cx='371' cy='96' r='5.5'/%3E%3Ccircle cx='392' cy='227' r='5.5'/%3E%3Ccircle cx='58' cy='221' r='5.5'/%3E%3Cpath d='M245 126v12m-6-6h12m-10.200-4.200 8.400 8.400m0-8.400-8.400 8.400M347 14v12m-6-6h12m-10.200-4.200 8.400 8.400m0-8.400-8.400 8.400M14 146v12m-6-6h12m-10.200-4.200 8.400 8.400m0-8.400-8.400 8.400'/%3E%3C/svg%3E"),
+    radial-gradient(circle at center, rgb(133 192 147 / 0.55) 0.7px, transparent 1.1px);
+  background-size:
+    420px 260px,
+    21px 4px;
 }

@@ -2,6 +2,7 @@ import { TriangleAlertIcon } from "lucide-react";
 import Link from "next/link";
 import { Citations } from "@/components/citations";
 import { ComparisonSheet } from "@/components/comparison-sheet";
+import { RelevancePlot } from "@/components/relevance-plot";
 import { ReviewForm } from "@/components/review-form";
 import { Section } from "@/components/section";
 import { Tag } from "@/components/tag";
@@ -24,6 +25,8 @@ const SCORE_PARTS: Record<string, string> = {
   language_model: "AI judgement",
 };
 
+const count = (total: number, noun: string) => `${total} ${noun}${total === 1 ? "" : "s"}`;
+
 export function AnalysisView({ analysis }: { analysis: AnalysisDetail }) {
   const { result, metrics } = analysis;
   const claimIds = [
@@ -34,26 +37,33 @@ export function AnalysisView({ analysis }: { analysis: AnalysisDetail }) {
   const unknowns = [...result.uncertainties, ...result.warnings];
 
   return (
-    <div className="flex flex-col gap-10">
-      <div>
-        <p className="max-w-3xl text-xl leading-snug font-medium text-pretty">{result.summary}</p>
-        <p className="mt-2 text-sm text-muted-foreground">
-          Analyzed {formatTime(analysis.created_at)} using {metrics.provider}.{" "}
-          {analysis.review_decision
-            ? `${REVIEW_LABELS[analysis.review_decision]} by ${analysis.reviewed_by}.`
-            : "Not reviewed yet."}
-        </p>
+    <div className="flex flex-col gap-14">
+      <div className="grid gap-x-12 gap-y-8 xl:grid-cols-2">
+        <div>
+          <p className="text-xl font-medium text-pretty">{result.summary}</p>
+          <p className="mt-3 text-muted-foreground">
+            Analyzed {formatTime(analysis.created_at)} using {metrics.provider}.{" "}
+            {analysis.review_decision
+              ? `${REVIEW_LABELS[analysis.review_decision]} by ${analysis.reviewed_by}.`
+              : "Not reviewed yet."}
+          </p>
+        </div>
+        <RelevancePlot result={result} />
       </div>
 
-      <Section title="Suggested next steps" note="Suggestions only. You decide what to follow up.">
+      <Section
+        title="Suggested next steps"
+        note="Suggestions only. You decide what to follow up."
+        mark={count(result.recommendations.length, "step")}
+      >
         {result.recommendations.length === 0 ? (
           <p className="text-sm text-muted-foreground">No further steps to suggest.</p>
         ) : (
-          <ol className="divide-y rounded-lg border bg-card">
+          <ol className="divide-y-[0.5px] rounded-lg border-[0.5px] bg-card">
             {result.recommendations.map((step) => (
-              <li key={step.code} className="p-4">
-                <div className="flex flex-wrap items-center gap-2">
-                  <h3 className="font-semibold">{step.action}</h3>
+              <li key={step.code} className="px-5 py-4">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                  <h3 className="text-base font-medium">{step.action}</h3>
                   {step.priority === "high" && <Tag tone="caution">Do first</Tag>}
                 </div>
                 <p className="mt-1 max-w-prose text-sm">{step.rationale}</p>
@@ -68,20 +78,24 @@ export function AnalysisView({ analysis }: { analysis: AnalysisDetail }) {
       </Section>
 
       {result.contradictions.length > 0 && (
-        <Section title="Conflicting evidence" note="Open the sources and decide which to rely on.">
-          <ul className="flex flex-col gap-2">
+        <Section
+          title="Conflicting evidence"
+          note="Open the sources and decide which to rely on."
+          mark={count(result.contradictions.length, "conflict")}
+        >
+          <ul className="divide-y-[0.5px] divide-bone/25 rounded-lg bg-charcoal text-bone">
             {result.contradictions.map((conflict) => (
               <li
                 key={conflict.claim_id + conflict.fact}
-                className="flex gap-3 rounded-lg border border-conflict/25 bg-conflict-soft p-3 text-sm"
+                className="flex gap-3 px-5 py-4"
               >
                 <TriangleAlertIcon
-                  className="mt-0.5 size-4 shrink-0 text-conflict"
+                  className="mt-0.5 size-4 shrink-0 stroke-[1.25] text-[#ff9a66]"
                   aria-hidden="true"
                 />
                 <div>
                   <p>{conflict.description}</p>
-                  <div className="mt-2">
+                  <div className="mt-1 [--link:var(--color-moss)]">
                     <Citations refs={Object.values(conflict.values).flat()} claimIds={claimIds} />
                   </div>
                 </div>
@@ -96,6 +110,7 @@ export function AnalysisView({ analysis }: { analysis: AnalysisDetail }) {
           <Section
             title="Side by side"
             note="Outcomes are shown as history. They do not predict this claim."
+            mark={count(result.historical_matches.length, "past claim")}
           >
             <ComparisonSheet result={result} claimIds={claimIds} />
           </Section>
@@ -111,7 +126,7 @@ export function AnalysisView({ analysis }: { analysis: AnalysisDetail }) {
 
       {unknowns.length > 0 && (
         <Section title="What is still uncertain">
-          <ul className="list-disc space-y-1 pl-5 text-sm">
+          <ul className="list-disc space-y-1 pl-5 marker:text-pine">
             {unknowns.map((text) => (
               <li key={text} className="max-w-prose">
                 {text}
@@ -123,15 +138,17 @@ export function AnalysisView({ analysis }: { analysis: AnalysisDetail }) {
 
       {result.excluded_candidates.length > 0 && (
         <details className="text-sm">
-          <summary className="cursor-pointer font-medium text-primary">
-            Claims considered and set aside ({result.excluded_candidates.length})
+          <summary className="w-fit cursor-pointer">
+            <span className="text-link-bracketed">
+              Claims considered and set aside ({result.excluded_candidates.length})
+            </span>
           </summary>
           <ul className="mt-2 space-y-1">
             {result.excluded_candidates.map((candidate) => (
               <li key={candidate.claim_id}>
                 <Link
                   href={`/claims/${candidate.claim_id}`}
-                  className="text-primary underline-offset-4 hover:underline"
+                  className="text-link decoration-dotted underline-offset-4 hover:underline"
                 >
                   <span className="font-mono text-xs">{candidate.claim_id}</span> {candidate.title}
                 </Link>
@@ -162,17 +179,19 @@ export function AnalysisView({ analysis }: { analysis: AnalysisDetail }) {
 
 function MatchDetail({ match, claimIds }: { match: HistoricalMatch; claimIds: string[] }) {
   return (
-    <article className="rounded-lg border bg-card p-4">
-      <h3 className="font-semibold">
-        <span className="font-mono text-sm font-medium">{match.claim_id}</span> {match.title}
+    <article className="rounded-lg border-[0.5px] bg-card p-5">
+      <h3 className="text-base font-medium">
+        <span className="font-mono text-sm">{match.claim_id}</span> {match.title}
       </h3>
-      <div className="mt-3 grid gap-5 md:grid-cols-2">
+      <div className="mt-4 grid gap-x-8 gap-y-5 md:grid-cols-2">
         <Statements title="What is similar" items={match.similarities} claimIds={claimIds} />
         <Statements title="What is different" items={match.differences} claimIds={claimIds} />
       </div>
       <details className="mt-4 text-sm">
-        <summary className="cursor-pointer font-medium text-primary">
-          Relevance score {match.relevance_score.toFixed(2)} out of 1
+        <summary className="w-fit cursor-pointer">
+          <span className="text-link-bracketed">
+            Relevance score {match.relevance_score.toFixed(2)} out of 1
+          </span>
         </summary>
         <dl className="mt-2 flex flex-wrap gap-x-6 gap-y-1 text-muted-foreground">
           {Object.entries(match.score_breakdown).map(([part, value]) => (
@@ -202,7 +221,7 @@ function Statements({
 }) {
   return (
     <div>
-      <h4 className="text-sm text-muted-foreground">{title}</h4>
+      <h4 className="axis-label border-b border-dotted border-slate/60 pb-1.5">{title}</h4>
       {items.length === 0 ? (
         <p className="mt-2 text-sm">Nothing found.</p>
       ) : (

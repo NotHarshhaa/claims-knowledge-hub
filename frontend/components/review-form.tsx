@@ -32,20 +32,20 @@ export function ReviewForm({
   });
   const chosen = state.values?.decision ?? decision;
   return (
-    <form key={state.attempt} action={action} className="flex max-w-3xl flex-col gap-4">
+    <form key={state.attempt} action={action} className="flex flex-col gap-4">
       <fieldset className="grid gap-2 sm:grid-cols-3">
         <legend className="sr-only">Your view of this analysis</legend>
         {OPTIONS.map((option) => (
           <label
             key={option.value}
-            className="flex cursor-pointer gap-2.5 rounded-lg border bg-card p-3 text-sm has-checked:border-primary has-checked:bg-accent has-focus-visible:outline-2 has-focus-visible:outline-ring"
+            className="flex cursor-pointer gap-2.5 rounded-lg border-[0.5px] bg-card px-4 py-3 outline-ink has-checked:outline-1 has-focus-visible:outline-2 has-focus-visible:outline-ring"
           >
             <input
               type="radio"
               name="decision"
               value={option.value}
               defaultChecked={chosen === option.value}
-              className="mt-0.5 size-4 shrink-0 accent-primary"
+              className="mt-0.5 size-4 shrink-0 accent-fern"
             />
             <span>
               <span className="block font-medium">{option.title}</span>
@@ -61,7 +61,6 @@ export function ReviewForm({
           name="notes"
           maxLength={4000}
           defaultValue={state.values?.notes ?? notes ?? ""}
-          className="bg-card"
         />
       </div>
       <FormStatus error={state.error} success={state.success} />

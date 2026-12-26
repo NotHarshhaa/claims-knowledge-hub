@@ -66,7 +66,7 @@ export function NewClaimForm({
     <form
       key={state.attempt}
       action={action}
-      className="flex max-w-3xl flex-col gap-8 rounded-lg border bg-card p-4 sm:p-6"
+      className="flex max-w-3xl flex-col gap-10 rounded-lg border-[0.5px] bg-card p-5 sm:p-6"
     >
       <FieldSet>
         <FieldLegend>What happened</FieldLegend>

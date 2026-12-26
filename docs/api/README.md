@@ -23,16 +23,30 @@ A record you may not see returns `404`, the same as one that does not exist.
 
 ## Analysis result
 
-The result follows the example in the main README, with two changes. Similarities and differences are objects, so each one carries its own sources:
+A shortened `result`:
 
 ```json
 {
-  "dimension": "coverage",
-  "text": "HC-102 was decided by a paid delivery use exclusion. That exclusion is not listed for NEW-001.",
-  "citations": ["DOC-102"],
-  "material": true,
-  "origin": "rule"
+  "claim_id": "NEW-001",
+  "retrieval_status": "matches_found",
+  "historical_matches": [
+    {
+      "claim_id": "HC-102",
+      "relevance": "high",
+      "comparability": "near_match",
+      "differences": [
+        {
+          "dimension": "coverage",
+          "text": "HC-102 was decided by a paid delivery use exclusion. That exclusion is not listed for NEW-001.",
+          "citations": ["DOC-102"],
+          "material": true,
+          "origin": "rule"
+        }
+      ]
+    }
+  ],
+  "human_review_required": true
 }
 ```
 
-Conflicts, missing information and next steps also have their own lists: `contradictions`, `information_gaps` and `recommendations`. The full schema is in `backend/app/schemas/analysis.py`.
+`retrieval_status` is `matches_found`, `weak_matches` or `no_match`. Conflicts, missing information and next steps have their own lists: `contradictions`, `information_gaps` and `recommendations`. The full schema is in `backend/app/schemas/analysis.py`.

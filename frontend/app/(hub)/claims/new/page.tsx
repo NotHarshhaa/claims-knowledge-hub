@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { NewClaimForm } from "@/components/new-claim-form";
 import { ContentSkeleton } from "@/components/page-skeleton";
+import { PageTitle } from "@/components/page-title";
 import { getProfile } from "@/lib/api";
 
 export const metadata: Metadata = { title: "New claim" };
@@ -9,7 +10,7 @@ export const metadata: Metadata = { title: "New claim" };
 export default function NewClaimPage() {
   return (
     <>
-      <h1 className="mb-6 text-2xl font-semibold">New claim</h1>
+      <PageTitle title="New claim" />
       <Suspense fallback={<ContentSkeleton />}>
         <FormForProfile />
       </Suspense>

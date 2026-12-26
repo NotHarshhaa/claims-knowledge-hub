@@ -15,7 +15,7 @@ evidence_validator
 investigation_planner -> response_generator
 ```
 
-The README diagram stops at human review when sources conflict. Here the workflow records the conflict for the adjuster and then still plans next steps. Otherwise one inconsistent past claim would hide useful suggestions from the others.
+When sources conflict, the workflow records the conflict for the adjuster and then still plans next steps. Otherwise one inconsistent past claim would hide useful suggestions from the others.
 
 ## Rules first, language model second
 
