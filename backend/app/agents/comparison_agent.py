@@ -28,6 +28,7 @@ from app.schemas.claims import (
 )
 from app.services.llm import LLMClient, LLMUsage
 from app.services.masking import mask_sensitive
+from app.services.untrusted import WITHHELD, as_data, has_instructions, without_instructions
 
 Finding = tuple[DimensionComparison, list[Statement], list[Statement]]
 
@@ -404,8 +405,11 @@ def compare_claims(
 def finalize_match(match: HistoricalMatch) -> HistoricalMatch:
     """Set the fields that depend on the final list of statements."""
     if match.relevance is Relevance.HIGH:
+        # Only rules decide the label. A document could talk the model into a difference.
         blocking = any(
-            item.material and item.dimension in (Dimension.COVERAGE, Dimension.LIABILITY)
+            item.origin == "rule"
+            and item.material
+            and item.dimension in (Dimension.COVERAGE, Dimension.LIABILITY)
             for item in match.differences
         )
         match.comparability = "near_match" if blocking else "comparable"
@@ -428,16 +432,22 @@ class ExtraFindings(BaseModel):
 
 
 def render_for_prompt(claim: ClaimRecord) -> str:
+    def safe(text: str) -> str:
+        return as_data(mask_sensitive(text, claim.claimant_name))
+
     parts = [
         f'<claim id="{claim.claim_id}">',
-        mask_sensitive(f"{claim.description}\n{claim.damage_description}", claim.claimant_name),
-        *(
-            f'<source id="{source.ref}" title="{source.title}">'
-            f"{mask_sensitive(source.content, claim.claimant_name)}</source>"
-            for source in claim.sources
-        ),
-        "</claim>",
+        safe(without_instructions(f"{claim.description}\n{claim.damage_description}")),
     ]
+    for source in claim.sources:
+        if has_instructions(f"{source.title}\n{source.content}"):
+            parts.append(f'<source id="{source.ref}">{WITHHELD}</source>')
+        else:
+            title = safe(source.title).replace('"', "'")
+            parts.append(
+                f'<source id="{source.ref}" title="{title}">{safe(source.content)}</source>'
+            )
+    parts.append("</claim>")
     return "\n".join(parts)
 
 

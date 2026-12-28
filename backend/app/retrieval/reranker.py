@@ -18,6 +18,7 @@ from app.schemas.claims import (
 )
 from app.services.llm import LLMClient, LLMUsage
 from app.services.masking import mask_sensitive
+from app.services.untrusted import as_data, without_instructions
 
 WEIGHTS = {
     "incident_context": 0.30,
@@ -106,9 +107,10 @@ class LLMReranker:
     def score(self, new: ClaimRecord, candidates: list[ClaimRecord]) -> dict[str, float]:
         def describe(claim: ClaimRecord) -> str:
             body = mask_sensitive(
-                f"{claim.description} {claim.damage_description}", claim.claimant_name
+                without_instructions(f"{claim.description} {claim.damage_description}"),
+                claim.claimant_name,
             )
-            return f'<claim id="{claim.claim_id}">{body}</claim>'
+            return f'<claim id="{claim.claim_id}">{as_data(body)}</claim>'
 
         prompt = "\n".join(
             [

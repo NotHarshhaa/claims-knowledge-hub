@@ -16,7 +16,7 @@ Everyone can create and edit open claims in their regions, add notes and documen
 
 ## Personal data
 
-- Names, emails, phone numbers, policy numbers, VINs, card numbers and national IDs are masked before text is sent to a language model or embedding service. The masking uses patterns and the claimant's recorded name, so it can miss other people's names, street addresses and unusual formats.
+- Names, emails, phone numbers, policy numbers, VINs, card numbers and national IDs are masked before text is sent to a language model or embedding service. The masking uses patterns and the claimant's recorded name, including each part of it where it is capitalized. It can miss other people's names, misspelled or lower-case names, street addresses and unusual formats. After upgrading from a version that only masked the full name, run `python scripts/seed.py --reindex` to rebuild the stored search passages.
 - With `LLM_PROVIDER=gemini`, masked claim text is sent to Google. With `offline`, nothing leaves your servers.
 - With `READ_PHOTOS=true`, whole photographs are sent to Google. They cannot be masked, so number plates and faces are included. It is off by default.
 
@@ -33,7 +33,7 @@ Everyone can create and edit open claims in their regions, add notes and documen
 
 Uploads are checked for type and size, and a damaged PDF is refused. Set `CLAMAV_HOST` to have a ClamAV server check each one for malware. While that is set, uploads are refused if the scanner cannot be reached.
 
-Claim text and uploads are marked as data in every prompt, and the model is told not to follow instructions in them. That lowers the risk of prompt injection but does not remove it. The main protection is that model output cannot trigger actions. It can only add cited statements for a person to check.
+Claim text and uploads are marked as data in every prompt, and the model is told not to follow instructions in them. Text is escaped so it cannot close its own tag. A document that looks like it gives an AI instructions is kept from the model, and the adjuster is told to read it. These patterns are in English and will miss some attempts, so this lowers the risk of prompt injection but does not remove it. The main protection is that model output cannot trigger actions or change how a match is labelled. It can only add cited statements for a person to check.
 
 ## First admin
 

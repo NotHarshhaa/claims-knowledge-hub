@@ -27,6 +27,7 @@ from app.graph.state import AnalysisState, RunContext
 from app.retrieval.reranker import LLMReranker
 from app.schemas.analysis import AnalysisResult, ExcludedCandidate, Relevance, RetrievalStatus
 from app.services.llm import LLMError
+from app.services.untrusted import warn_about
 
 Node = Callable[[AnalysisState, Runtime[RunContext]], dict]
 
@@ -55,6 +56,8 @@ def claim_intake(state: AnalysisState, runtime: Runtime[RunContext]) -> dict:
         warnings.append("The recorded date of loss is in the future.")
     if not claim.sources:
         warnings.append("No supporting documents are attached to this claim.")
+    if runtime.context.llm is not None:
+        warnings += warn_about(claim)
     return {"warnings": warnings}
 
 
@@ -112,6 +115,7 @@ def comparison_engine(state: AnalysisState, runtime: Runtime[RunContext]) -> dic
     warnings = []
     if context.llm is not None:
         for match, candidate in zip(matches, state["selected"], strict=True):
+            warnings += warn_about(candidate.claim)
             try:
                 add_llm_findings(state["claim"], candidate.claim, match, context.llm, context.usage)
             except LLMError as error:
