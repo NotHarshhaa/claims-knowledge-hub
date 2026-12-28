@@ -12,6 +12,7 @@ from pypdf import PdfReader
 from app.schemas.claims import VehicleUse
 from app.services.llm import Image, LLMClient, LLMError, LLMUsage
 from app.services.masking import mask_sensitive
+from app.services.untrusted import as_data, has_instructions
 
 MAX_TEXT_LENGTH = 20_000
 
@@ -113,12 +114,12 @@ def extract_facts(
     if found := re.search(r"\bdate of loss:\s*(\d{4}-\d{2}-\d{2})\b", text, re.IGNORECASE):
         with suppress(ValueError):  # Ignore impossible dates such as 2026-02-31.
             facts["incident_date"] = date.fromisoformat(found[1]).isoformat()
-    if llm is None or not text:
+    if llm is None or not text or has_instructions(text):
         return facts
     prompt = (
         "Read these facts from the document. Use null, 'not_stated' or 'unknown' for anything it "
         "does not state outright.\n"
-        f"<source>{mask_sensitive(text, claimant_name)}</source>"
+        f"<source>{as_data(mask_sensitive(text, claimant_name))}</source>"
     )
     try:
         answer = llm.generate("extract_facts", prompt, ExtractedFacts, usage)

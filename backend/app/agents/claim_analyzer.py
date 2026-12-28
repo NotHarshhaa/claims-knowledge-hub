@@ -20,6 +20,7 @@ from app.schemas.claims import (
 )
 from app.services.llm import LLMClient, LLMError, LLMUsage
 from app.services.masking import mask_sensitive
+from app.services.untrusted import as_data, without_instructions
 
 Origin = Literal["provided", "extracted", "unknown"]
 
@@ -98,11 +99,12 @@ def extract_with_rules(text: str) -> dict[str, StrEnum]:
 
 def _extract_with_llm(claim: ClaimRecord, llm: LLMClient, usage: LLMUsage) -> dict[str, StrEnum]:
     text = mask_sensitive(
-        f"{claim.title}\n{claim.description}\n{claim.damage_description}", claim.claimant_name
+        without_instructions(f"{claim.title}\n{claim.description}\n{claim.damage_description}"),
+        claim.claimant_name,
     )
     prompt = (
         "Classify this insurance claim. Use 'unknown' for anything the text does not state.\n"
-        f"<claim>{text}</claim>"
+        f"<claim>{as_data(text)}</claim>"
     )
     answer = llm.generate("extract_attributes", prompt, ExtractedAttributes, usage)
     return {name: value for name, value in answer if value != "unknown"}

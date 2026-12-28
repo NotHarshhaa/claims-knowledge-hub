@@ -35,7 +35,9 @@ _IMPACT_SIDE = {
 _DECISION = re.compile(
     r"\b(should|will|must|shall|ought to|likely to|expected to)\s+(not\s+)?(be\s+)?"
     r"(approve|accept|den(y|ied)|decline|reject|pay|paid|settle|cover)\w*"
-    r"|\b(is|are)\s+(not\s+)?(covered|liable|at fault|payable)\b",
+    r"|\b(is|are)\s+(not\s+)?(covered|liable|at fault|payable)\b"
+    r"|\b(approve|accept|deny|decline|reject|pay|settle)\s+((this|the|that)\s+)?(new\s+)?"
+    r"(claim|loss|[A-Z]{2,4}-\w+)\b",
     re.IGNORECASE,
 )
 
